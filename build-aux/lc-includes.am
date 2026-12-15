@@ -1,0 +1,38 @@
+# GENERATED ONCE by build-aux/meson2am.py.
+
+LC_INCLUDES = \
+	-I$(top_srcdir)/aead/api \
+	-I$(top_srcdir)/apps/api \
+	-I$(top_builddir)/asn1/src \
+	-I$(top_srcdir)/asn1/src \
+	-I$(top_builddir)/bike/api \
+	-I$(top_srcdir)/bike/api \
+	-I$(top_srcdir)/curve25519/api \
+	-I$(top_srcdir)/curve448/api \
+	-I$(top_srcdir)/drng/api \
+	-I$(top_builddir)/drng/src \
+	-I$(top_srcdir)/drng/src \
+	-I$(top_builddir)/hash/api \
+	-I$(top_srcdir)/hash/api \
+	-I$(top_builddir)/hash/src \
+	-I$(top_srcdir)/hash/src \
+	-I$(top_srcdir)/hmac/api \
+	-I$(top_builddir)/hqc/api \
+	-I$(top_srcdir)/hqc/api \
+	-I$(top_builddir)/ml-kem/api \
+	-I$(top_srcdir)/ml-kem/api \
+	-I$(top_builddir)/ml-kem/src \
+	-I$(top_srcdir)/ml-kem/src \
+	-I$(top_srcdir)/kdf/api \
+	-I$(top_srcdir)/kmac/api \
+	-I$(top_srcdir)/otp/api \
+	-I$(top_builddir)/ml-dsa/api \
+	-I$(top_srcdir)/ml-dsa/api \
+	-I$(top_builddir)/slh-dsa/api \
+	-I$(top_srcdir)/slh-dsa/api \
+	-I$(top_srcdir)/sym/api \
+	-I$(top_srcdir)/asn1/api \
+	-I$(top_builddir)/sntrup/api \
+	-I$(top_srcdir)/sntrup/api \
+	-I$(top_builddir)/internal/api \
+	-I$(top_srcdir)/internal/api

@@ -1,0 +1,612 @@
+# index	suite	timeout	xfail	name	command (@B@=builddir @S@=srcdir)
+0	regression	30	0	sha256sum	@S@/apps/tests/hasher-test.sh @B@/apps/src/sha256sum /usr/bin/sha256sum
+1	regression	30	0	sha512sum	@S@/apps/tests/hasher-test.sh @B@/apps/src/sha512sum /usr/bin/sha512sum
+2	regression	30	0	sha384sum	@S@/apps/tests/hasher-test.sh @B@/apps/src/sha384sum /usr/bin/sha384sum
+3	regression	30	0	sha3-256sum	@S@/apps/tests/hasher-test.sh @B@/apps/src/sha3-256sum /usr/bin/sha3-256sum
+4	regression	30	0	sha3-384sum	@S@/apps/tests/hasher-test.sh @B@/apps/src/sha3-384sum /usr/bin/sha3-384sum
+5	regression	30	0	sha3-512sum	@S@/apps/tests/hasher-test.sh @B@/apps/src/sha3-512sum /usr/bin/sha3-512sum
+6	regression	30	0	ascon256-sum	@S@/apps/tests/hasher-test.sh @B@/apps/src/ascon256-sum
+7	regression	30	0	lc_x509_generator help	@S@/apps/tests/app_help_tester.sh @B@/apps/src/lc_x509_generator
+8	regression	300	0	X.509 Gen Root-CA ML-DSA87	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair ML-DSA87
+9	regression	300	0	X.509 Gen Root-CA ML-DSA65	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair ML-DSA65
+10	regression	300	0	X.509 Gen Root-CA ML-DSA44	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair ML-DSA44
+11	regression	300	0	X.509 Gen Int-CA ML-DSA87	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527727 --valid-to 2044210607 --subject-cn 'leancrypto test int1' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --serial 0203030405060708 --skid 0b0c0d0e0f0001 --noout --print --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_cacert.privkey --noout --print --check-ca --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test int1' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0b0c0d0e0f0001 --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair ML-DSA87
+12	regression	300	0	X.509 Gen Leaf ML-DSA87	@B@/apps/src/lc_x509_generator --keyusage dataEncipherment --keyusage critical --eku critical --eku serverAuth --eku codeSigning --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test leaf' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --serial 0405060708090001 --skid 0d0e0f00010203 --noout --print --x509-signer @S@/asn1/tests/testcerts/ml-dsa44_int2.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa44_int2.privkey --noout --print --check-noca --check-issuer-cn 'leancrypto test int2' --check-subject-cn 'leancrypto test leaf' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0d0e0f00010203 --check-akid 0c0d0e0f000102 --check-time --check-keyusage 16400 --check-eku 82 --create-keypair ML-DSA87
+13	regression	600	0	X.509 Gen Root-CA SLH-DSA-SHAKE-256S	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair SLH-DSA-SHAKE-256S
+14	regression	600	0	X.509 Gen Root-CA SLH-DSA-SHAKE-256F	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair SLH-DSA-SHAKE-256F
+15	regression	600	0	X.509 Gen Root-CA SLH-DSA-SHAKE-192S	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair SLH-DSA-SHAKE-192S
+16	regression	600	0	X.509 Gen Root-CA SLH-DSA-SHAKE-192F	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair SLH-DSA-SHAKE-192F
+17	regression	600	0	X.509 Gen Root-CA SLH-DSA-SHAKE-128S	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair SLH-DSA-SHAKE-128S
+18	regression	600	0	X.509 Gen Root-CA SLH-DSA-SHAKE-128F	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair SLH-DSA-SHAKE-128F
+19	regression	300	0	X.509 Gen Root-CA ML-DSA65-ED25519	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair ML-DSA65-ED25519
+20	regression	300	0	X.509 Gen Root-CA ML-DSA44-ED25519	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair ML-DSA44-ED25519
+21	regression	300	0	X.509 Gen Root-CA ML-DSA87-ED448	@B@/apps/src/lc_x509_generator --keyusage digitalSignature --keyusage keyEncipherment --keyusage keyCertSign --keyusage critical --ca --valid-from 1729527728 --valid-to 2044210606 --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --issuer-cn 'leancrypto test CA' --issuer-ou 'leancrypto test OU' --issuer-o leancrypto --issuer-st Saxony --issuer-c DE --serial 0102030405060708 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --noout --print --check-rootca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test CA' --check-valid-from 1729527728 --check-valid-to 2044210606 --check-skid 0a0b0c0d0e0f --check-akid 0a0b0c0d0e0f --check-time --check-keyusage 16516 --create-keypair ML-DSA87-ED448
+22	regression	1000	0	X.509 Parsing other cryptoproviders	@S@/apps/tests/leancrypto_check_with_ietf.sh @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator @S@/apps/tests/
+23	regression	300	0	Convert PEM <-> DER	@S@/apps/tests/convert_tester.sh @B@/apps/src/lc_x509_generator @B@/apps/src/sha256sum
+24	regression	300	0	X.509 Gen CSR ML-DSA87	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair ML-DSA87
+25	regression	300	0	X.509 Gen CSR ML-DSA65	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair ML-DSA65
+26	regression	300	0	X.509 Gen CSR ML-DSA44	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair ML-DSA44
+27	regression	600	0	X.509 Gen CSR SLH-DSA-SHAKE-256S	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair SLH-DSA-SHAKE-256S
+28	regression	600	0	X.509 Gen CSR SLH-DSA-SHAKE-256F	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair SLH-DSA-SHAKE-256F
+29	regression	600	0	X.509 Gen CSR SLH-DSA-SHAKE-192S	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair SLH-DSA-SHAKE-192S
+30	regression	600	0	X.509 Gen CSR SLH-DSA-SHAKE-192F	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair SLH-DSA-SHAKE-192F
+31	regression	600	0	X.509 Gen CSR SLH-DSA-SHAKE-128S	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair SLH-DSA-SHAKE-128S
+32	regression	600	0	X.509 Gen CSR SLH-DSA-SHAKE-128F	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair SLH-DSA-SHAKE-128F
+33	regression	300	0	X.509 Gen CSR ML-DSA65-ED25519	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair ML-DSA65-ED25519
+34	regression	300	0	X.509 Gen CSR ML-DSA44-ED25519	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair ML-DSA44-ED25519
+35	regression	300	0	X.509 Gen CSR ML-DSA87-ED448	@B@/apps/src/lc_x509_generator --subject-cn 'leancrypto test CA' --subject-ou 'leancrypto test OU' --subject-o leancrypto --subject-st Saxony --subject-c DE --csr --noout --print --check-subject-cn 'leancrypto test CA' --create-keypair ML-DSA87-ED448
+36	regression	30	0	lc_pkcs7_generator help	@S@/apps/tests/app_help_tester.sh @B@/apps/src/lc_pkcs7_generator
+37	regression	300	0	PKCS7 Gen with SLH-DSA 4-way cert chain	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256f_int1.der --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-192f_int2.der --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256s_cacert.der --trust-anchor @S@/asn1/tests/testcerts/slh-dsa-shake-256s_cacert.der
+38	regression	300	0	PKCS7 Gen with ML-DSA 4-way cert chain SHA3-512	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/ml-dsa65_int1.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa44_int2.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_cacert.der
+39	regression	300	0	PKCS7 Gen with ML-DSA 4-way cert chain SHAKE256	@B@/apps/src/lc_pkcs7_generator --md SHAKE256 --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/ml-dsa65_int1.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa44_int2.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_cacert.der
+40	regression	300	1	PKCS7 Gen with ML-DSA 4-way cert chain SHA3-256	@B@/apps/src/lc_pkcs7_generator --md SHA3-256 --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/ml-dsa65_int1.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa44_int2.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_cacert.der
+41	regression	300	0	PKCS7 Gen with ML-DSA 4-way cert chain SHA2-512	@B@/apps/src/lc_pkcs7_generator --md SHA2-512 --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/ml-dsa65_int1.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa44_int2.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_cacert.der
+42	regression	300	0	PKCS7 Gen with ML-DSA-ED25519 4-way cert chain	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/slh-dsa-shake-128s_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/slh-dsa-shake-128s_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/ml-dsa65-ed25519_int1.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa44-ed25519_int2.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa87-ed448_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87-ed448_cacert.der --expected-eku ServerAuthentication --expected-eku CodeSigning --expected-keyusage dataEncipherment
+43	regression	300	1	PKCS7 Gen with ML-DSA-ED25519 4-way cert chain	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/slh-dsa-shake-128s_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/slh-dsa-shake-128s_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/ml-dsa65-ed25519_int1.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa44-ed25519_int2.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa87-ed448_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87-ed448_cacert.der --expected-eku ServerAuthentication --expected-eku ClientAuthentication --expected-eku CodeSigning --expected-keyusage dataEncipherment
+44	regression	300	0	PKCS7 Gen with valid Trust-Store	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256f_int1.der --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-192f_int2.der --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256s_cacert.der --trust-anchor @S@/asn1/tests/testcerts/slh-dsa-shake-256s_cacert.der
+45	regression	300	0	PKCS7 Gen with valid Trust-Store 2	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256f_int1.der --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-192f_int2.der --trust-anchor @S@/asn1/tests/testcerts/slh-dsa-shake-256s_cacert.der
+46	regression	300	1	PKCS7 Gen with broken chain to Trust-Store	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256f_int1.der --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-192f_int2.der --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256s_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_cacert.der
+47	regression	300	0	PKCS7 Gen no Trust-Store	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256f_int1.der --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-192f_int2.der --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256s_cacert.der
+48	regression	300	1	PKCS7 Gen no root CA	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256f_int1.der --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-192f_int2.der
+49	regression	300	1	PKCS7 Gen with missing intermediate	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-192f_int2.der --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256s_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_cacert.der
+50	regression	300	0	PKCS7 Gen Trust Store 1	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa65_int1.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa44_int2.der
+51	regression	300	1	PKCS7 Gen Trust Store 2	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa65_int1.der
+52	regression	300	1	PKCS7 Gen Trust Store 3	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa44_int2.der
+53	regression	300	1	PKCS7 Gen Trust Store 4	@B@/apps/src/lc_pkcs7_generator --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_leaf.privkey -i @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --print --noout --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256s_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa65_int1.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa44_int2.der
+54	regression	300	0	PKCS7 Check message	@B@/apps/src/lc_pkcs7_generator --print-pkcs7 @S@/asn1/tests/testcerts/ml-dsa.p7b --check-rootca --check-ca --check-selfsigned --check-issuer-cn 'leancrypto test CA' --check-subject-cn 'leancrypto test int1' --check-keyusage 16516
+55	regression	300	0	RFC9882 ML-DSA87 Test Vector	@S@/apps/tests/rfc9882_test.sh @S@/apps/tests/rfc9882_cms_mldsa87.pem @B@/apps/src/lc_pkcs7_generator
+56	regression	300	0	RFC9882 ML-DSA65 Test Vector	@S@/apps/tests/rfc9882_test.sh @S@/apps/tests/rfc9882_cms_mldsa65.pem @B@/apps/src/lc_pkcs7_generator
+57	regression	300	0	RFC9882 ML-DSA44 Test Vector	@S@/apps/tests/rfc9882_test.sh @S@/apps/tests/rfc9882_cms_mldsa44.pem @B@/apps/src/lc_pkcs7_generator
+58	regression	300	0	X.509/PKCS8 keygen/siggen/sigver LC - OpenSSL Interop ML-DSA87	@S@/apps/tests/siggen_tester.sh ML-DSA87 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+59	regression	300	0	X.509/PKCS8 keygen/siggen/sigver LC - OpenSSL Interop ML-DSA65	@S@/apps/tests/siggen_tester.sh ML-DSA65 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+60	regression	300	0	X.509/PKCS8 keygen/siggen/sigver LC - OpenSSL Interop ML-DSA44	@S@/apps/tests/siggen_tester.sh ML-DSA44 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+61	regression	300	0	X.509/PKCS8 keygen/siggen/sigver LC - OpenSSL Interop ED448	@S@/apps/tests/siggen_tester.sh ED448 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+62	regression	300	0	X.509/PKCS8 keygen/siggen/sigver LC - OpenSSL Interop ED25519	@S@/apps/tests/siggen_tester.sh ED25519 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+63	regression	300	0	X.509/PKCS8 keygen/siggen/sigver ML-DSA87-ED448	@S@/apps/tests/siggen_tester.sh ML-DSA87-ED448 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+64	regression	300	0	X.509/PKCS8 keygen/siggen/sigver ML-DSA65-ED25519	@S@/apps/tests/siggen_tester.sh ML-DSA65-ED25519 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+65	regression	300	0	X.509/PKCS8 keygen/siggen/sigver ML-DSA44-ED25519	@S@/apps/tests/siggen_tester.sh ML-DSA44-ED25519 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+66	regression	300	0	X.509/PKCS8 keygen/siggen/sigver LC - OpenSSL Interop SLH-DSA-SHAKE-128F	@S@/apps/tests/siggen_tester.sh SLH-DSA-SHAKE-128F @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+67	regression	600	0	X.509/PKCS8 keygen/siggen/sigver LC - OpenSSL Interop SLH-DSA-SHAKE-128S	@S@/apps/tests/siggen_tester.sh SLH-DSA-SHAKE-128S @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+68	regression	300	0	X.509/PKCS8 keygen/siggen/sigver LC - OpenSSL Interop SLH-DSA-SHAKE-192F	@S@/apps/tests/siggen_tester.sh SLH-DSA-SHAKE-192F @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+69	regression	600	0	X.509/PKCS8 keygen/siggen/sigver LC - OpenSSL Interop SLH-DSA-SHAKE-192S	@S@/apps/tests/siggen_tester.sh SLH-DSA-SHAKE-192S @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+70	regression	300	0	X.509/PKCS8 keygen/siggen/sigver LC - OpenSSL Interop SLH-DSA-SHAKE-256F	@S@/apps/tests/siggen_tester.sh SLH-DSA-SHAKE-256F @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+71	regression	600	0	X.509/PKCS8 keygen/siggen/sigver LC - OpenSSL Interop SLH-DSA-SHAKE-256S	@S@/apps/tests/siggen_tester.sh SLH-DSA-SHAKE-256S @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+72	regression	300	0	X.509/PKCS8 CSR -> cert LC - OpenSSL Interop ML-DSA87	@S@/apps/tests/csr_tester.sh ML-DSA87 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+73	regression	300	0	X.509/PKCS8 CSR -> cert LC - OpenSSL Interop ML-DSA65	@S@/apps/tests/csr_tester.sh ML-DSA65 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+74	regression	300	0	X.509/PKCS8 CSR -> cert LC - OpenSSL Interop ML-DSA44	@S@/apps/tests/csr_tester.sh ML-DSA44 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+75	regression	300	0	X.509/PKCS8 CSR -> cert ML-DSA87-ED448	@S@/apps/tests/csr_tester.sh ML-DSA87-ED448 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+76	regression	300	0	X.509/PKCS8 CSR -> cert ML-DSA65-ED25519	@S@/apps/tests/csr_tester.sh ML-DSA65-ED25519 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+77	regression	300	0	X.509/PKCS8 CSR -> cert ML-DSA44-ED25519	@S@/apps/tests/csr_tester.sh ML-DSA44-ED25519 @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+78	regression	300	0	X.509/PKCS8 CSR -> cert LC - OpenSSL Interop SLH-DSA-SHAKE-128F	@S@/apps/tests/csr_tester.sh SLH-DSA-SHAKE-128F @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+79	regression	600	0	X.509/PKCS8 CSR -> cert LC - OpenSSL Interop SLH-DSA-SHAKE-128S	@S@/apps/tests/csr_tester.sh SLH-DSA-SHAKE-128S @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+80	regression	300	0	X.509/PKCS8 CSR -> cert LC - OpenSSL Interop SLH-DSA-SHAKE-192F	@S@/apps/tests/csr_tester.sh SLH-DSA-SHAKE-192F @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+81	regression	600	0	X.509/PKCS8 CSR -> cert LC - OpenSSL Interop SLH-DSA-SHAKE-192S	@S@/apps/tests/csr_tester.sh SLH-DSA-SHAKE-192S @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+82	regression	300	0	X.509/PKCS8 CSR -> cert LC - OpenSSL Interop SLH-DSA-SHAKE-256F	@S@/apps/tests/csr_tester.sh SLH-DSA-SHAKE-256F @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+83	regression	600	0	X.509/PKCS8 CSR -> cert LC - OpenSSL Interop SLH-DSA-SHAKE-256S	@S@/apps/tests/csr_tester.sh SLH-DSA-SHAKE-256S @B@/apps/src/lc_x509_generator @B@/apps/src/lc_pkcs7_generator
+84	regression	30	0	AEAD Hash Crypt	@B@/aead/tests/hash_crypt_test
+85	performance	2500	0	AEAD Hash Crypt large	@B@/aead/tests/hash_crypt_large_test
+86	regression	30	0	AEAD KMAC Crypt	@B@/aead/tests/kmac_crypt_test
+87	performance	2500	0	AEAD KMAC Crypt Accel large	@B@/aead/tests/kmac_crypt_large_test
+88	performance	2500	0	AEAD KMAC Crypt C large	@B@/aead/tests/kmac_crypt_large_test_c
+89	regression	30	0	AEAD cSHAKE Crypt	@B@/aead/tests/cshake_crypt_test
+90	performance	2500	0	AEAD cSHAKE Crypt Accel large	@B@/aead/tests/cshake_crypt_large_test
+91	performance	2500	0	AEAD cSHAKE Crypt C large	@B@/aead/tests/cshake_crypt_large_test_c
+92	regression	30	0	AEAD Sym HMAC	@B@/aead/tests/symhmac_test
+93	performance	2500	0	AEAD Sym HMAC large	@B@/aead/tests/symhmac_large_test
+94	regression	30	0	AEAD Sym KMAC256	@B@/aead/tests/symkmac256_test
+95	performance	2500	0	AEAD Sym KMAC256 large	@B@/aead/tests/symkmac256_large_test
+96	regression	30	0	AEAD Sym KMAC128	@B@/aead/tests/symkmac128_test
+97	performance	2500	0	AEAD Sym KMAC128 large	@B@/aead/tests/symkmac128_large_test
+98	regression	30	0	AEAD AES GCM Common	@B@/aead/tests/aes_gcm_tester
+99	regression	30	0	AEAD AES GCM C	@B@/aead/tests/aes_gcm_tester c
+100	regression	30	0	AEAD AES GCM using S-Box	@B@/aead/tests/aes_gcm_tester t
+101	regression	30	0	AEAD AES GCM FIPS Common	@B@/aead/tests/aes_gcm_fips_tester
+102	regression	30	0	AEAD AES GCM FIPS C	@B@/aead/tests/aes_gcm_fips_tester c
+103	regression	30	0	AEAD AES GCM FIPS using S-Box	@B@/aead/tests/aes_gcm_fips_tester t
+104	performance	2500	0	AEAD AES GCM large Common	@B@/aead/tests/aes_gcm_large_tester
+105	performance	2500	0	AEAD AES GCM large C	@B@/aead/tests/aes_gcm_large_tester c
+106	regression	30	0	AEAD Ascon Keccak	@B@/aead/tests/ascon_keccak_crypt_test
+107	regression	30	0	AEAD Ascon Keccak IUF	@B@/aead/tests/ascon_keccak_crypt_iuf_test
+108	performance	2500	0	AEAD Ascon Keccak 512 Accel large	@B@/aead/tests/ascon_keccak_crypt_large_test_512
+109	performance	2500	0	AEAD Ascon Keccak 512 C large	@B@/aead/tests/ascon_keccak_crypt_large_test_512_c
+110	performance	2500	0	AEAD Ascon Keccak 256 Accel large	@B@/aead/tests/ascon_keccak_crypt_large_test_256
+111	performance	2500	0	AEAD Ascon Keccak 256 C large	@B@/aead/tests/ascon_keccak_crypt_large_test_256_c
+112	regression	30	0	AEAD Ascon C	@B@/aead/tests/ascon_crypt_test
+113	regression	30	0	AEAD Ascon IUF C	@B@/aead/tests/ascon_crypt_iuf_test
+114	performance	2500	0	AEAD Ascon 128 Accel large	@B@/aead/tests/ascon_crypt_large_test_128
+115	performance	2500	0	AEAD Ascon 128 C large	@B@/aead/tests/ascon_crypt_large_test_128_c
+116	regression	30	0	AEAD Ascon Error Handling	@B@/aead/tests/ascon_crypt_wrong_algo
+117	regression	30	0	AEAD ChaCha20 Poly1305 Common	@B@/aead/tests/chacha20poly1305_tester
+118	regression	30	0	AEAD ChaCha20 Poly1305 C	@B@/aead/tests/chacha20poly1305_tester c
+119	performance	2500	0	AEAD ChaCha20 Poly1305 large Common	@B@/aead/tests/chacha20poly1305_large_tester
+120	performance	2500	0	AEAD ChaCha20 Poly1305 large C	@B@/aead/tests/chacha20poly1305_large_tester c
+121	regression	300	0	BIKE 5 KEM Common	@B@/bike/tests/bike_5_tester
+122	regression	300	0	BIKE 5 KEM C	@B@/bike/tests/bike_5_tester c
+123	performance	2000	0	BIKE 5 KEM 200 Common	@B@/bike/tests/bike_5_tester_perf
+124	performance	2000	0	BIKE 5 KEM 200 C	@B@/bike/tests/bike_5_tester_perf c
+125	regression	30	0	BIKE 3 KEM Common	@B@/bike/tests/bike_3_tester
+126	regression	300	0	BIKE 3 KEM C	@B@/bike/tests/bike_3_tester c
+127	performance	1000	0	BIKE 3 KEM 200 Common	@B@/bike/tests/bike_3_tester_perf
+128	performance	1000	0	BIKE 3 KEM 200 C	@B@/bike/tests/bike_3_tester_perf c
+129	regression	30	0	BIKE 1 KEM Common	@B@/bike/tests/bike_1_tester
+130	regression	300	0	BIKE 1 KEM C	@B@/bike/tests/bike_1_tester c
+131	performance	1000	0	BIKE 1 KEM 200 Common	@B@/bike/tests/bike_1_tester_perf
+132	performance	1000	0	BIKE 1 KEM 200 C	@B@/bike/tests/bike_1_tester_perf c
+133	regression	30	0	BIKE official API KEM	@B@/bike/tests/bike_kem_official_tester
+134	regression	30	0	ECDH X25519 C	@B@/curve25519/tests/x25519_c_tester
+135	performance	1000	0	ECDH X25519 C 100,000 scalar mult	@B@/curve25519/tests/x25519_c_tester c
+136	regression	30	0	ECDH X25519 Common	@B@/curve25519/tests/x25519_common_tester
+137	performance	1000	0	ECDH X25519 Common 100,000 scalar mult	@B@/curve25519/tests/x25519_common_tester c
+138	regression	30	0	ECDH X25519 AVX	@B@/curve25519/tests/x25519_avx_tester
+139	regression	30	0	ECDH X25519 Common	@B@/curve25519/tests/x25519_tester
+140	regression	30	0	ECDH X25519 C	@B@/curve25519/tests/x25519_tester c
+141	performance	2000	0	ECDH X25519 Common 100,000 scalar mult	@B@/curve25519/tests/x25519_tester p
+142	performance	2000	0	ECDH X25519 C 100,000 scalar mult	@B@/curve25519/tests/x25519_tester p c
+143	regression	30	0	ECDH X25519 Keygen Common	@B@/curve25519/tests/x25519_keygen_tester
+144	regression	30	0	ECDH X25519 Keygen C	@B@/curve25519/tests/x25519_keygen_tester c
+145	regression	30	0	ECDH X25519 Disabled	@B@/curve25519/tests/x25519_disabled_tester
+146	regression	30	0	EDDSA ED25519	@B@/curve25519/tests/ed25519_tester
+147	regression	30	0	EDDSA ED25519 Disabled	@B@/curve25519/tests/ed25519_disabled_tester
+148	regression	30	0	ECDH X448 Common	@B@/curve448/tests/x448_tester
+149	regression	30	0	ECDH X448 C	@B@/curve448/tests/x448_tester c
+150	performance	2000	0	ECDH X448 Common 100,000 scalar mult	@B@/curve448/tests/x448_tester p
+151	performance	2000	0	ECDH X448 C 100,000 scalar mult	@B@/curve448/tests/x448_tester p c
+152	regression	30	0	ECDH X448 Keygen Common	@B@/curve448/tests/x448_keygen_tester
+153	regression	30	0	ECDH X448 Keygen C	@B@/curve448/tests/x448_keygen_tester c
+154	regression	30	0	ECDH X448 Disabled	@B@/curve448/tests/x448_disabled_tester
+155	regression	30	0	EDDSA ED448 Common	@B@/curve448/tests/ed448_tester
+156	regression	30	0	EDDSA ED448 Disabled	@B@/curve448/tests/ed448_disabled_tester
+157	regression	30	0	DRNG ChaCha20	@B@/drng/tests/chacha20_drng_tester
+158	performance	600	0	DRNG ChaCha20 large	@B@/drng/tests/chacha20_drng_tester_large
+159	regression	30	0	DRNG KMAC	@B@/drng/tests/kmac_drng_tester
+160	performance	600	0	DRNG KMAC Accel large	@B@/drng/tests/kmac_drng_tester_large
+161	performance	600	0	DRNG KMAC C large	@B@/drng/tests/kmac_drng_tester_large_c
+162	regression	30	0	DRNG cSHAKE	@B@/drng/tests/cshake_drng_tester
+163	performance	600	0	DRNG cSHAKE Accel large	@B@/drng/tests/cshake_drng_tester_large
+164	performance	600	0	DRNG cSHAKE C large	@B@/drng/tests/cshake_drng_tester_large_c
+165	regression	30	0	DRNG XDRBG 256	@B@/drng/tests/xdrbg256_tester
+166	performance	600	0	DRNG XDRBG 256 Accel large	@B@/drng/tests/xdrbg256_tester_large
+167	performance	600	0	DRNG XDRBG 256 C large	@B@/drng/tests/xdrbg256_tester_large_c
+168	regression	30	0	DRNG XDRBG 512	@B@/drng/tests/xdrbg512_tester
+169	performance	600	0	DRNG XDRBG 512 Accel large	@B@/drng/tests/xdrbg512_tester_large
+170	performance	600	0	DRNG XDRBG 512 C large	@B@/drng/tests/xdrbg512_tester_large_c
+171	regression	30	0	DRNG XDRBG 128	@B@/drng/tests/xdrbg128_tester
+172	performance	600	0	DRNG XDRBG 128 Accel large	@B@/drng/tests/xdrbg128_tester_large
+173	performance	600	0	DRNG XDRBG 128 C large	@B@/drng/tests/xdrbg128_tester_large_c
+174	regression	30	0	DRNG Hash SHA2-512	@B@/drng/tests/hash_sha2_drbg_tester
+175	performance	1500	0	DRNG Hash SHA2-512 large	@B@/drng/tests/hash_sha2_drbg_tester_large
+176	regression	30	0	DRNG HMAC SHA2-512	@B@/drng/tests/hmac_sha2_drbg_tester
+177	performance	1500	0	DRNG HMAC SHA2-512 large	@B@/drng/tests/hmac_sha2_drbg_tester_large
+178	regression	30	0	DRNG CTR AES-256	@B@/drng/tests/ctr_drbg_tester
+179	performance	1500	0	DRNG CTR DF AES-256 large	@B@/drng/tests/ctr_drbg_tester_large
+180	performance	1500	0	DRNG CTR NO DF AES-256 large	@B@/drng/tests/ctr_drbg_tester_large no
+181	regression	30	0	DRNG Seeded RNG	@B@/drng/tests/seeded_rng_tester
+182	performance	1500	0	DRNG Seeded RNG large	@B@/drng/tests/seeded_rng_tester_large
+183	regression	30	0	Hash SHA256	@B@/hash/tests/sha256_tester
+184	regression	30	0	Hash SHA384	@B@/hash/tests/sha384_tester
+185	regression	30	0	Hash SHA512	@B@/hash/tests/sha512_tester
+186	regression	30	0	Hash SHA3-224	@B@/hash/tests/sha3_224_tester
+187	regression	30	0	Hash SHA3-256	@B@/hash/tests/sha3_256_tester
+188	regression	30	0	Hash SHA3-384	@B@/hash/tests/sha3_384_tester
+189	regression	30	0	Hash SHA3-512	@B@/hash/tests/sha3_512_tester
+190	regression	30	0	Hash SHAKE128	@B@/hash/tests/shake128_tester
+191	regression	30	0	Hash SHAKE256	@B@/hash/tests/shake256_tester
+192	regression	30	0	Hash SHAKE512	@B@/hash/tests/shake512_tester
+193	regression	30	0	Hash SHAKE256 Squeeze More	@B@/hash/tests/shake_squeeze_more_tester
+194	regression	30	0	Hash cSHAKE128	@B@/hash/tests/cshake_128_tester
+195	regression	30	0	Hash cSHAKE256	@B@/hash/tests/cshake_256_tester
+196	regression	30	0	Hash cSHAKE256 Reinit	@B@/hash/tests/cshake_ctx_256_tester
+197	regression	30	0	Keccak Permutation	@B@/hash/tests/keccak_tester
+198	regression	30	0	Hash SHAKE128 4x AVX2	@B@/hash/tests/shake128_4x_avx2_tester
+199	regression	30	0	Hash SHAKE256 4x AVX2	@B@/hash/tests/shake256_4x_avx2_tester
+200	regression	30	0	Hash Ascon 256	@B@/hash/tests/ascon_256_tester
+201	regression	30	0	Hash Ascon XOF	@B@/hash/tests/ascon_xof_tester
+202	regression	30	0	Hash Ascon XOF Squeeze More	@B@/hash/tests/ascon_xof_squeeze_more_tester
+203	regression	30	0	Poly1305	@B@/hash/tests/poly1305_tester
+204	regression	300	0	HQC 256 KEM Common	@B@/hqc/tests/hqc_256_tester
+205	regression	300	0	HQC 256 KEM C	@B@/hqc/tests/hqc_256_tester c
+206	performance	2000	0	HQC 256 KEM 1000 Common	@B@/hqc/tests/hqc_256_tester_perf
+207	performance	2000	0	HQC 256 KEM 1000 C	@B@/hqc/tests/hqc_256_tester_perf c
+208	regression	30	0	HQC 192 KEM Common	@B@/hqc/tests/hqc_192_tester
+209	regression	300	0	HQC 192 KEM C	@B@/hqc/tests/hqc_192_tester c
+210	performance	1000	0	HQC 192 KEM 1000 Common	@B@/hqc/tests/hqc_192_tester_perf
+211	performance	1000	0	HQC 192 KEM 1000 C	@B@/hqc/tests/hqc_192_tester_perf c
+212	regression	30	0	HQC 128 KEM Common	@B@/hqc/tests/hqc_128_tester
+213	regression	300	0	HQC 128 KEM C	@B@/hqc/tests/hqc_128_tester c
+214	performance	1000	0	HQC 128 KEM 1000 Common	@B@/hqc/tests/hqc_128_tester_perf
+215	performance	1000	0	HQC 128 KEM 1000 C	@B@/hqc/tests/hqc_128_tester_perf c
+216	regression	30	0	HQC official API KEM	@B@/hqc/tests/hqc_kem_official_tester
+217	regression	30	0	Conversion LE<->BE	@B@/internal/tests/conversion_be_le
+218	regression	600	0	memcmp secure	@B@/internal/tests/memcmp_secure_test
+219	regression	600	0	memcpy secure	@B@/internal/tests/memcpy_secure_test
+220	regression	30	0	Status	@B@/internal/tests/status_tester
+221	regression	30	0	Status JSON	@S@/internal/tests/status_tester_json.sh @B@/internal/tests/status_tester
+222	regression	30	0	UUID	@B@/internal/tests/uuid_tester
+223	regression	30	0	Rerun selftests	@B@/internal/tests/rerun_selftests_tester
+224	regression	30	0	Rerun one selftest	@B@/internal/tests/rerun_one_selftest_tester
+225	regression	30	0	Disable selftests	@B@/internal/tests/disable_selftests_tester
+226	regression	30	0	FIPS degraded mode	@B@/internal/tests/fips_degraded_mode
+227	regression	30	0	KDF HKDF	@B@/kdf/tests/hkdf_tester
+228	regression	30	0	KDF Counter	@B@/kdf/tests/kdf_ctr_tester
+229	regression	30	0	KDF Feedback	@B@/kdf/tests/kdf_fb_tester
+230	regression	30	0	KDF Double Pipeline	@B@/kdf/tests/kdf_dpi_tester
+231	regression	30	0	KDF PBKDF2	@B@/kdf/tests/pbkdf2_tester
+232	regression	30	0	Kyber KEX	@B@/ml-kem/tests/kyber_kex_tester
+233	regression	30	0	Kyber IES	@B@/ml-kem/tests/kyber_ies_tester
+234	regression	30	0	Kyber KEM common	@B@/ml-kem/tests/kyber_kem_tester_common
+235	regression	30	0	Kyber KEM C	@B@/ml-kem/tests/kyber_kem_tester_c
+236	regression	30	0	Kyber KEM KDF common	@B@/ml-kem/tests/kyber_kem_kdf_tester_common
+237	regression	30	0	Kyber KEM KDF C	@B@/ml-kem/tests/kyber_kem_kdf_tester_c
+238	performance	1000	0	Kyber KEM common 50000	@B@/ml-kem/tests/kyber_kem_tester_common c
+239	performance	1000	0	Kyber KEM C 50000	@B@/ml-kem/tests/kyber_kem_tester_c c
+240	performance	1000	0	Kyber KEM KDF common 50000	@B@/ml-kem/tests/kyber_kem_kdf_tester_common c
+241	performance	1000	0	Kyber KEM KDF C 50000	@B@/ml-kem/tests/kyber_kem_kdf_tester_c c
+242	regression	30	0	Kyber invalid KEM	@B@/ml-kem/tests/kyber_invalid_tester
+243	regression	30	0	Kyber official API KEM	@B@/ml-kem/tests/kyber_kem_official_tester
+244	performance	1000	0	Kyber Keygen Performance	@B@/ml-kem/tests/kyber_keygen_tester
+245	regression	30	0	Kyber Keygen FIPS	@B@/ml-kem/tests/kyber_keygen_fips_tester
+246	regression	30	0	Kyber Modulus Test Accel	@B@/ml-kem/tests/kyber_modulus_tester
+247	regression	30	0	Kyber Modulus Test C	@B@/ml-kem/tests/kyber_modulus_tester c
+248	regression	30	0	Kyber KEM AVX2	@B@/ml-kem/tests/kyber_kem_tester_avx2
+249	performance	1000	0	Kyber KEM AVX2 50000	@B@/ml-kem/tests/kyber_kem_tester_avx2 avx2
+250	regression	30	0	Kyber KEM KDF AVX2	@B@/ml-kem/tests/kyber_kem_kdf_tester_avx2
+251	performance	1000	0	Kyber KEM KDF AVX2 50000	@B@/ml-kem/tests/kyber_kem_kdf_tester_avx2 avx2
+252	regression	30	0	Kyber-X25519 IES	@B@/ml-kem/tests/kyber_ies_x25519_tester
+253	regression	30	0	Kyber-X25519 KEM	@B@/ml-kem/tests/kyber_kem_x25519_tester
+254	performance	1000	0	Kyber-X25519 KEM 50000	@B@/ml-kem/tests/kyber_kem_x25519_tester c
+255	regression	30	0	Kyber-X25519 KEX	@B@/ml-kem/tests/kyber_kex_x25519_tester
+256	regression	30	0	Kyber-X448 IES	@B@/ml-kem/tests/kyber_ies_x448_tester
+257	regression	30	0	Kyber-X448 KEM	@B@/ml-kem/tests/kyber_kem_x448_tester
+258	performance	2000	0	Kyber-X448 KEM 50000	@B@/ml-kem/tests/kyber_kem_x448_tester c
+259	regression	30	0	Kyber-X448 KEX	@B@/ml-kem/tests/kyber_kex_x448_tester
+260	regression	30	0	Kyber 768 KEX	@B@/ml-kem/tests/kyber_768_kex_tester
+261	regression	30	0	Kyber 768 IES	@B@/ml-kem/tests/kyber_768_ies_tester
+262	regression	30	0	Kyber 768 KEM common	@B@/ml-kem/tests/kyber_768_kem_tester_common
+263	regression	30	0	Kyber 768 KEM C	@B@/ml-kem/tests/kyber_768_kem_tester_c
+264	regression	30	0	Kyber 768 KEM KDF common	@B@/ml-kem/tests/kyber_768_kem_kdf_tester_common
+265	regression	30	0	Kyber 768 KEM KDF C	@B@/ml-kem/tests/kyber_768_kem_kdf_tester_c
+266	performance	1000	0	Kyber 768 KEM common 50000	@B@/ml-kem/tests/kyber_768_kem_tester_common c
+267	performance	1000	0	Kyber 768 KEM C 50000	@B@/ml-kem/tests/kyber_768_kem_tester_c c
+268	performance	1000	0	Kyber 768 KEM KDF common 50000	@B@/ml-kem/tests/kyber_768_kem_kdf_tester_common c
+269	performance	1000	0	Kyber 768 KEM KDF C 50000	@B@/ml-kem/tests/kyber_768_kem_kdf_tester_c c
+270	regression	30	0	Kyber 768 invalid KEM	@B@/ml-kem/tests/kyber_768_invalid_tester
+271	regression	30	0	Kyber 768 official API KEM	@B@/ml-kem/tests/kyber_768_kem_official_tester
+272	performance	1000	0	Kyber 768 Keygen Performance	@B@/ml-kem/tests/kyber_768_keygen_tester
+273	regression	30	0	Kyber 768 Modulus Test Accel	@B@/ml-kem/tests/kyber_768_modulus_tester
+274	regression	30	0	Kyber 768 Modulus Test C	@B@/ml-kem/tests/kyber_768_modulus_tester c
+275	regression	30	0	Kyber 768 KEM AVX2	@B@/ml-kem/tests/kyber_768_kem_tester_avx2
+276	performance	1000	0	Kyber 768 KEM AVX2 50000	@B@/ml-kem/tests/kyber_768_kem_tester_avx2 avx2
+277	regression	30	0	Kyber 768 KEM KDF AVX2	@B@/ml-kem/tests/kyber_768_kem_kdf_tester_avx2
+278	performance	1000	0	Kyber 768 KEM KDF AVX2 50000	@B@/ml-kem/tests/kyber_768_kem_kdf_tester_avx2 avx2
+279	regression	30	0	Kyber768-X25519 IES	@B@/ml-kem/tests/kyber_768_ies_x25519_tester
+280	regression	30	0	Kyber768-X25519 KEM	@B@/ml-kem/tests/kyber_768_kem_x25519_tester
+281	performance	1000	0	Kyber768-X25519 KEM 50000	@B@/ml-kem/tests/kyber_768_kem_x25519_tester c
+282	regression	30	0	Kyber768-X25519 KEX	@B@/ml-kem/tests/kyber_768_kex_x25519_tester
+283	regression	30	0	Kyber768-X448 IES	@B@/ml-kem/tests/kyber_768_ies_x448_tester
+284	regression	30	0	Kyber768-X448 KEM	@B@/ml-kem/tests/kyber_768_kem_x448_tester
+285	performance	2000	0	Kyber768-X448 KEM 50000	@B@/ml-kem/tests/kyber_768_kem_x448_tester c
+286	regression	30	0	Kyber768-X448 KEX	@B@/ml-kem/tests/kyber_768_kex_x448_tester
+287	regression	30	0	Kyber 512 KEX	@B@/ml-kem/tests/kyber_512_kex_tester
+288	regression	30	0	Kyber 512 IES	@B@/ml-kem/tests/kyber_512_ies_tester
+289	regression	30	0	Kyber 512 KEM common	@B@/ml-kem/tests/kyber_512_kem_tester_common
+290	regression	30	0	Kyber 512 KEM C	@B@/ml-kem/tests/kyber_512_kem_tester_c
+291	regression	30	0	Kyber 512 KEM KDF common	@B@/ml-kem/tests/kyber_512_kem_kdf_tester_common
+292	regression	30	0	Kyber 512 KEM KDF C	@B@/ml-kem/tests/kyber_512_kem_kdf_tester_c
+293	performance	1000	0	Kyber 512 KEM common 50000	@B@/ml-kem/tests/kyber_512_kem_tester_common c
+294	performance	1000	0	Kyber 512 KEM C 50000	@B@/ml-kem/tests/kyber_512_kem_tester_c c
+295	performance	1000	0	Kyber 512 KEM KDF common 50000	@B@/ml-kem/tests/kyber_512_kem_kdf_tester_common c
+296	performance	1000	0	Kyber 512 KEM KDF C 50000	@B@/ml-kem/tests/kyber_512_kem_kdf_tester_c c
+297	regression	30	0	Kyber 512 invalid KEM	@B@/ml-kem/tests/kyber_512_invalid_tester
+298	regression	30	0	Kyber 512 official API KEM	@B@/ml-kem/tests/kyber_512_kem_official_tester
+299	performance	1000	0	Kyber 512 Keygen Performance	@B@/ml-kem/tests/kyber_512_keygen_tester
+300	regression	30	0	Kyber 512 Modulus Test Accel	@B@/ml-kem/tests/kyber_512_modulus_tester
+301	regression	30	0	Kyber 512 Modulus Test C	@B@/ml-kem/tests/kyber_512_modulus_tester c
+302	regression	30	0	Kyber512-X25519 IES	@B@/ml-kem/tests/kyber_512_ies_x25519_tester
+303	regression	30	0	Kyber512-X25519 KEM	@B@/ml-kem/tests/kyber_512_kem_x25519_tester
+304	performance	1000	0	Kyber512-X25519 KEM 50000	@B@/ml-kem/tests/kyber_512_kem_x25519_tester c
+305	regression	30	0	Kyber512-X25519 KEX	@B@/ml-kem/tests/kyber_512_kex_x25519_tester
+306	regression	30	0	Kyber512-X448 IES	@B@/ml-kem/tests/kyber_512_ies_x448_tester
+307	regression	30	0	Kyber512-X448 KEM	@B@/ml-kem/tests/kyber_512_kem_x448_tester
+308	performance	2000	0	Kyber512-X448 KEM 50000	@B@/ml-kem/tests/kyber_512_kem_x448_tester c
+309	regression	30	0	Kyber512-X448 KEX	@B@/ml-kem/tests/kyber_512_kex_x448_tester
+310	regression	30	0	HOTP SHA-256	@B@/otp/tests/hotp_sha256_tester
+311	regression	30	0	Dilithium signature C	@B@/ml-dsa/tests/dilithium_tester_c
+312	regression	30	0	Dilithium init update final C	@B@/ml-dsa/tests/dilithium_tester_iuf_c
+313	regression	30	0	Dilithium signature Common	@B@/ml-dsa/tests/dilithium_tester_common
+314	regression	30	0	Dilithium init update final C	@B@/ml-dsa/tests/dilithium_tester_iuf_common
+315	regression	30	0	Dilithium official API	@B@/ml-dsa/tests/dilithium_tester_official
+316	performance	1000	0	Dilithium signature C 10000	@B@/ml-dsa/tests/dilithium_tester_c c
+317	performance	1000	0	Dilithium init update final C 10000	@B@/ml-dsa/tests/dilithium_tester_iuf_c c
+318	performance	1000	0	Dilithium signature Common 10000	@B@/ml-dsa/tests/dilithium_tester_common c
+319	regression	30	0	Dilithium invalid signature	@B@/ml-dsa/tests/dilithium_invalid_tester
+320	performance	1000	0	Dilithium keygen Performance	@B@/ml-dsa/tests/dilithium_keygen_tester
+321	regression	1000	0	Dilithium PK from SK	@B@/ml-dsa/tests/dilithium_pk_from_sk_tester
+322	performance	1000	0	Dilithium C keep AHat API 10000	@B@/ml-dsa/tests/dilithium_tester_ahat
+323	performance	1000	0	Dilithium C discard AHat API 10000	@B@/ml-dsa/tests/dilithium_tester_ahat d
+324	regression	30	0	Dilithium FIPS keygen	@B@/ml-dsa/tests/dilithium_keygen_fips_tester
+325	regression	30	0	Dilithium signature AVX2	@B@/ml-dsa/tests/dilithium_tester_avx2
+326	regression	30	0	Dilithium init update final AVX2	@B@/ml-dsa/tests/dilithium_tester_iuf_avx2
+327	performance	1000	0	Dilithium signature AVX2 10000	@B@/ml-dsa/tests/dilithium_tester_avx2 c
+328	performance	1000	0	Dilithium init update final AVX2 10000	@B@/ml-dsa/tests/dilithium_tester_iuf_avx2 c
+329	regression	30	0	Dilithium 87 Edge Cases C	@B@/ml-dsa/tests/dilithium_edge_case_tester_c
+330	regression	30	0	Dilithium 87 Edge Cases Common	@B@/ml-dsa/tests/dilithium_edge_case_tester_common
+331	regression	30	0	Dilithium Ext MU 87 Edge Cases C	@B@/ml-dsa/tests/dilithium_external_mu_edge_case_tester_c
+332	regression	30	0	Dilithium Ext MU 87 Edge Cases Common	@B@/ml-dsa/tests/dilithium_external_mu_edge_case_tester_common
+333	regression	30	0	Dilithium Pure 87 Edge Cases C	@B@/ml-dsa/tests/dilithium_pure_edge_case_tester_c
+334	regression	30	0	Dilithium Pure 87 Edge Cases Common	@B@/ml-dsa/tests/dilithium_pure_edge_case_tester_common
+335	regression	30	0	Dilithium Prehash 87 Edge Cases C	@B@/ml-dsa/tests/dilithium_prehash_edge_case_tester_c
+336	regression	30	0	Dilithium Prehash 87 Edge Cases Common	@B@/ml-dsa/tests/dilithium_prehash_edge_case_tester_common
+337	regression	30	0	Dilithium-ED25519 Signature	@B@/ml-dsa/tests/dilithium_ed25519_tester
+338	regression	30	0	Dilithium-ED25519 IUF Signature	@B@/ml-dsa/tests/dilithium_ed25519_iuf_tester
+339	regression	30	0	Dilithium-ED25519 official API	@B@/ml-dsa/tests/dilithium_ed25519_tester_official
+340	performance	1000	0	Dilithium-ED25519 signature Common 10000	@B@/ml-dsa/tests/dilithium_ed25519_tester c
+341	performance	1000	0	Dilithium-ED25519 IUF signature Common 10000	@B@/ml-dsa/tests/dilithium_ed25519_iuf_tester c
+342	regression	30	0	Dilithium-ED448 Signature	@B@/ml-dsa/tests/dilithium_ed448_tester
+343	regression	30	0	Dilithium-ED448 IUF Signature	@B@/ml-dsa/tests/dilithium_ed448_iuf_tester
+344	regression	30	0	Dilithium-ED448 official API	@B@/ml-dsa/tests/dilithium_ed448_tester_official
+345	performance	1000	0	Dilithium-ED448 signature Common 10000	@B@/ml-dsa/tests/dilithium_ed448_tester c
+346	performance	1000	0	Dilithium-ED448 IUF signature Common 10000	@B@/ml-dsa/tests/dilithium_ed448_iuf_tester c
+347	regression	30	0	Dilithium 65 signature C	@B@/ml-dsa/tests/dilithium_65_tester_c
+348	regression	30	0	Dilithium 65 init update final C	@B@/ml-dsa/tests/dilithium_65_tester_iuf_c
+349	regression	30	0	Dilithium 65 signature Common	@B@/ml-dsa/tests/dilithium_65_tester_common
+350	regression	30	0	Dilithium 65 init update final C	@B@/ml-dsa/tests/dilithium_65_tester_iuf_common
+351	regression	30	0	Dilithium 65 official API	@B@/ml-dsa/tests/dilithium_65_tester_official
+352	performance	1000	0	Dilithium 65 signature C 10000	@B@/ml-dsa/tests/dilithium_65_tester_c c
+353	performance	1000	0	Dilithium 65 init update final C 10000	@B@/ml-dsa/tests/dilithium_65_tester_iuf_c c
+354	performance	1000	0	Dilithium 65 signature Common 10000	@B@/ml-dsa/tests/dilithium_65_tester_common c
+355	regression	30	0	Dilithium 65 invalid signature	@B@/ml-dsa/tests/dilithium_65_invalid_tester
+356	performance	1000	0	Dilithium 65 keygen Performance	@B@/ml-dsa/tests/dilithium_65_keygen_tester
+357	regression	1000	0	Dilithium 65 PK from SK	@B@/ml-dsa/tests/dilithium_65_pk_from_sk_tester
+358	performance	1000	0	Dilithium 65 C keep AHat API 10000	@B@/ml-dsa/tests/dilithium_65_tester_ahat
+359	performance	1000	0	Dilithium 65 C discard AHat API 10000	@B@/ml-dsa/tests/dilithium_65_tester_ahat d
+360	regression	30	0	Dilithium 65 signature AVX2	@B@/ml-dsa/tests/dilithium_65_tester_avx2
+361	regression	30	0	Dilithium 65 init update final AVX2	@B@/ml-dsa/tests/dilithium_65_tester_iuf_avx2
+362	performance	1000	0	Dilithium 65 signature AVX2 10000	@B@/ml-dsa/tests/dilithium_65_tester_avx2 c
+363	performance	1000	0	Dilithium 65 init update final AVX2 10000	@B@/ml-dsa/tests/dilithium_65_tester_iuf_avx2 c
+364	regression	30	0	Dilithium 65 Edge Cases C	@B@/ml-dsa/tests/dilithium_65_edge_case_tester_c
+365	regression	30	0	Dilithium 65 Edge Cases Common	@B@/ml-dsa/tests/dilithium_65_edge_case_tester_common
+366	regression	30	0	Dilithium Ext MU 65 Edge Cases C	@B@/ml-dsa/tests/dilithium_65_external_mu_edge_case_tester_c
+367	regression	30	0	Dilithium Ext MU 65 Edge Cases Common	@B@/ml-dsa/tests/dilithium_65_external_mu_edge_case_tester_common
+368	regression	30	0	Dilithium Pure 65 Edge Cases C	@B@/ml-dsa/tests/dilithium_65_pure_edge_case_tester_c
+369	regression	30	0	Dilithium Pure 65 Edge Cases Common	@B@/ml-dsa/tests/dilithium_65_pure_edge_case_tester_common
+370	regression	30	0	Dilithium Prehash 65 Edge Cases C	@B@/ml-dsa/tests/dilithium_65_prehash_edge_case_tester_c
+371	regression	30	0	Dilithium Prehash 65 Edge Cases Common	@B@/ml-dsa/tests/dilithium_65_prehash_edge_case_tester_common
+372	regression	30	0	Dilithium65-ED25519 Signature	@B@/ml-dsa/tests/dilithium_65_ed25519_tester
+373	regression	30	0	Dilithium65-ED25519 IUF Signature	@B@/ml-dsa/tests/dilithium_65_ed25519_iuf_tester
+374	regression	30	0	Dilithium65-ED25519 official API	@B@/ml-dsa/tests/dilithium_65_ed25519_tester_official
+375	performance	1000	0	Dilithium65-ED25519 signature Common 10000	@B@/ml-dsa/tests/dilithium_65_ed25519_tester c
+376	performance	1000	0	Dilithium65-ED25519 IUF signature Common 10000	@B@/ml-dsa/tests/dilithium_65_ed25519_iuf_tester c
+377	regression	30	0	Dilithium65-ED448 Signature	@B@/ml-dsa/tests/dilithium_65_ed448_tester
+378	regression	30	0	Dilithium65-ED448 IUF Signature	@B@/ml-dsa/tests/dilithium_65_ed448_iuf_tester
+379	regression	30	0	Dilithium65-ED448 official API	@B@/ml-dsa/tests/dilithium_65_ed448_tester_official
+380	performance	1000	0	Dilithium65-ED448 signature Common 10000	@B@/ml-dsa/tests/dilithium_65_ed448_tester c
+381	performance	1000	0	Dilithium65-ED448 IUF signature Common 10000	@B@/ml-dsa/tests/dilithium_65_ed448_iuf_tester c
+382	regression	30	0	Dilithium 44 signature C	@B@/ml-dsa/tests/dilithium_44_tester_c
+383	regression	30	0	Dilithium 44 init update final C	@B@/ml-dsa/tests/dilithium_44_tester_iuf_c
+384	regression	30	0	Dilithium 44 signature Common	@B@/ml-dsa/tests/dilithium_44_tester_common
+385	regression	30	0	Dilithium 44 init update final C	@B@/ml-dsa/tests/dilithium_44_tester_iuf_common
+386	regression	30	0	Dilithium 44 official API	@B@/ml-dsa/tests/dilithium_44_tester_official
+387	performance	1000	0	Dilithium 44 signature C 10000	@B@/ml-dsa/tests/dilithium_44_tester_c c
+388	performance	1000	0	Dilithium 44 init update final C 10000	@B@/ml-dsa/tests/dilithium_44_tester_iuf_c c
+389	performance	1000	0	Dilithium 44 signature Common 10000	@B@/ml-dsa/tests/dilithium_44_tester_common c
+390	regression	30	0	Dilithium 44 invalid signature	@B@/ml-dsa/tests/dilithium_44_invalid_tester
+391	performance	1000	0	Dilithium 44 keygen Performance	@B@/ml-dsa/tests/dilithium_44_keygen_tester
+392	regression	1000	0	Dilithium 44 PK from SK	@B@/ml-dsa/tests/dilithium_44_pk_from_sk_tester
+393	performance	1000	0	Dilithium 44 C keep AHat API 10000	@B@/ml-dsa/tests/dilithium_44_tester_ahat
+394	performance	1000	0	Dilithium 44 C discard AHat API 10000	@B@/ml-dsa/tests/dilithium_44_tester_ahat d
+395	regression	30	0	Dilithium 44 Edge Cases C	@B@/ml-dsa/tests/dilithium_44_edge_case_tester_c
+396	regression	30	0	Dilithium 44 Edge Cases Common	@B@/ml-dsa/tests/dilithium_44_edge_case_tester_common
+397	regression	30	0	Dilithium Ext MU 44 Edge Cases C	@B@/ml-dsa/tests/dilithium_44_external_mu_edge_case_tester_c
+398	regression	30	0	Dilithium Ext MU 44 Edge Cases Common	@B@/ml-dsa/tests/dilithium_44_external_mu_edge_case_tester_common
+399	regression	30	0	Dilithium Pure 44 Edge Cases C	@B@/ml-dsa/tests/dilithium_44_pure_edge_case_tester_c
+400	regression	30	0	Dilithium Pure 44 Edge Cases Common	@B@/ml-dsa/tests/dilithium_44_pure_edge_case_tester_common
+401	regression	30	0	Dilithium Prehash 44 Edge Cases C	@B@/ml-dsa/tests/dilithium_44_prehash_edge_case_tester_c
+402	regression	30	0	Dilithium Prehash 44 Edge Cases Common	@B@/ml-dsa/tests/dilithium_44_prehash_edge_case_tester_common
+403	regression	30	0	Dilithium44-ED25519 Signature	@B@/ml-dsa/tests/dilithium_44_ed25519_tester
+404	regression	30	0	Dilithium44-ED25519 IUF Signature	@B@/ml-dsa/tests/dilithium_44_ed25519_iuf_tester
+405	regression	30	0	Dilithium44-ED25519 official API	@B@/ml-dsa/tests/dilithium_44_ed25519_tester_official
+406	performance	1000	0	Dilithium44-ED25519 signature Common 10000	@B@/ml-dsa/tests/dilithium_44_ed25519_tester c
+407	performance	1000	0	Dilithium44-ED25519 IUF signature Common 10000	@B@/ml-dsa/tests/dilithium_44_ed25519_iuf_tester c
+408	regression	30	0	Dilithium44-ED448 Signature	@B@/ml-dsa/tests/dilithium_44_ed448_tester
+409	regression	30	0	Dilithium44-ED448 IUF Signature	@B@/ml-dsa/tests/dilithium_44_ed448_iuf_tester
+410	regression	30	0	Dilithium44-ED448 official API	@B@/ml-dsa/tests/dilithium_44_ed448_tester_official
+411	performance	1000	0	Dilithium44-ED448 signature Common 10000	@B@/ml-dsa/tests/dilithium_44_ed448_tester c
+412	performance	1000	0	Dilithium44-ED448 IUF signature Common 10000	@B@/ml-dsa/tests/dilithium_44_ed448_iuf_tester c
+413	regression	600	0	Sphincs+ SHAKE 256s Accel	@B@/slh-dsa/tests/sphincs_tester_256s
+414	regression	600	0	Sphincs+ SHAKE 256f Accel	@B@/slh-dsa/tests/sphincs_tester_256f
+415	regression	600	0	Sphincs+ SHAKE 192s Accel	@B@/slh-dsa/tests/sphincs_tester_192s
+416	regression	600	0	Sphincs+ SHAKE 192f Accel	@B@/slh-dsa/tests/sphincs_tester_192f
+417	regression	600	0	Sphincs+ SHAKE 128s Accel	@B@/slh-dsa/tests/sphincs_tester_128s
+418	regression	600	0	Sphincs+ SHAKE 128f Accel	@B@/slh-dsa/tests/sphincs_tester_128f
+419	regression	600	0	Sphincs+ SHAKE 256s internal Accel	@B@/slh-dsa/tests/sphincs_internal_tester_256s
+420	regression	600	0	Sphincs+ SHAKE 256f internal Accel	@B@/slh-dsa/tests/sphincs_internal_tester_256f
+421	regression	600	0	Sphincs+ SHAKE 192s internal Accel	@B@/slh-dsa/tests/sphincs_internal_tester_192s
+422	regression	600	0	Sphincs+ SHAKE 192f internal Accel	@B@/slh-dsa/tests/sphincs_internal_tester_192f
+423	regression	600	0	Sphincs+ SHAKE 128s internal Accel	@B@/slh-dsa/tests/sphincs_internal_tester_128s
+424	regression	600	0	Sphincs+ SHAKE 128f internal Accel	@B@/slh-dsa/tests/sphincs_internal_tester_128f
+425	regression	600	0	Sphincs+ SHAKE 256s prehash Accel	@B@/slh-dsa/tests/sphincs_prehash_tester_256s
+426	regression	600	0	Sphincs+ SHAKE 256f prehash Accel	@B@/slh-dsa/tests/sphincs_prehash_tester_256f
+427	regression	600	0	Sphincs+ SHAKE 192s prehash Accel	@B@/slh-dsa/tests/sphincs_prehash_tester_192s
+428	regression	600	0	Sphincs+ SHAKE 192f prehash Accel	@B@/slh-dsa/tests/sphincs_prehash_tester_192f
+429	regression	600	0	Sphincs+ SHAKE 128s prehash Accel	@B@/slh-dsa/tests/sphincs_prehash_tester_128s
+430	regression	600	0	Sphincs+ SHAKE 128f prehash Accel	@B@/slh-dsa/tests/sphincs_prehash_tester_128f
+431	performance	1000	0	Sphincs+ SHAKE 256s Keygen 100 Accel	@B@/slh-dsa/tests/sphincs_tester_256s k
+432	performance	1000	0	Sphincs+ SHAKE 256f Keygen 100 Accel	@B@/slh-dsa/tests/sphincs_tester_256f k
+433	performance	1000	0	Sphincs+ SHAKE 192s Keygen 100 Accel	@B@/slh-dsa/tests/sphincs_tester_192s k
+434	performance	1000	0	Sphincs+ SHAKE 192f Keygen 100 Accel	@B@/slh-dsa/tests/sphincs_tester_192f k
+435	performance	1000	0	Sphincs+ SHAKE 128s Keygen 100 Accel	@B@/slh-dsa/tests/sphincs_tester_128s k
+436	performance	1000	0	Sphincs+ SHAKE 128f Keygen 100 Accel	@B@/slh-dsa/tests/sphincs_tester_128f k
+437	performance	1000	0	Sphincs+ SHAKE 256s Sign 10 Accel	@B@/slh-dsa/tests/sphincs_tester_256s s
+438	performance	1000	0	Sphincs+ SHAKE 256f Sign 10 Accel	@B@/slh-dsa/tests/sphincs_tester_256f s
+439	performance	1000	0	Sphincs+ SHAKE 192s Sign 10 Accel	@B@/slh-dsa/tests/sphincs_tester_192s s
+440	performance	1000	0	Sphincs+ SHAKE 192f Sign 10 Accel	@B@/slh-dsa/tests/sphincs_tester_192f s
+441	performance	1000	0	Sphincs+ SHAKE 128s Sign 10 Accel	@B@/slh-dsa/tests/sphincs_tester_128s s
+442	performance	1000	0	Sphincs+ SHAKE 128f Sign 10 Accel	@B@/slh-dsa/tests/sphincs_tester_128f s
+443	performance	1000	0	Sphincs+ SHAKE 256s Verify 1000 Accel	@B@/slh-dsa/tests/sphincs_tester_256s v
+444	performance	1000	0	Sphincs+ SHAKE 256f Verify 1000 Accel	@B@/slh-dsa/tests/sphincs_tester_256f v
+445	performance	1000	0	Sphincs+ SHAKE 192s Verify 1000 Accel	@B@/slh-dsa/tests/sphincs_tester_192s v
+446	performance	1000	0	Sphincs+ SHAKE 192f Verify 1000 Accel	@B@/slh-dsa/tests/sphincs_tester_192f v
+447	performance	1000	0	Sphincs+ SHAKE 128s Verify 1000 Accel	@B@/slh-dsa/tests/sphincs_tester_128s v
+448	performance	1000	0	Sphincs+ SHAKE 128f Verify 1000 Accel	@B@/slh-dsa/tests/sphincs_tester_128f v
+449	regression	600	0	Sphincs+ SHAKE 256s C	@B@/slh-dsa/tests/sphincs_tester_256s c
+450	regression	600	0	Sphincs+ SHAKE 256f C	@B@/slh-dsa/tests/sphincs_tester_256f c
+451	regression	600	0	Sphincs+ SHAKE 192s C	@B@/slh-dsa/tests/sphincs_tester_192s c
+452	regression	600	0	Sphincs+ SHAKE 192f C	@B@/slh-dsa/tests/sphincs_tester_192f c
+453	regression	600	0	Sphincs+ SHAKE 128s C	@B@/slh-dsa/tests/sphincs_tester_128s c
+454	regression	600	0	Sphincs+ SHAKE 128f C	@B@/slh-dsa/tests/sphincs_tester_128f c
+455	performance	1000	0	Sphincs+ SHAKE 256s Keygen 100 C	@B@/slh-dsa/tests/sphincs_tester_256s k c
+456	performance	1000	0	Sphincs+ SHAKE 256f Keygen 100 C	@B@/slh-dsa/tests/sphincs_tester_256f k c
+457	performance	1000	0	Sphincs+ SHAKE 192s Keygen 100 C	@B@/slh-dsa/tests/sphincs_tester_192s k c
+458	performance	1000	0	Sphincs+ SHAKE 192f Keygen 100 C	@B@/slh-dsa/tests/sphincs_tester_192f k c
+459	performance	1000	0	Sphincs+ SHAKE 128s Keygen 100 C	@B@/slh-dsa/tests/sphincs_tester_128s k c
+460	performance	1000	0	Sphincs+ SHAKE 128f Keygen 100 C	@B@/slh-dsa/tests/sphincs_tester_128f k c
+461	performance	1000	0	Sphincs+ SHAKE 256s Sign 10 C	@B@/slh-dsa/tests/sphincs_tester_256s s c
+462	performance	1000	0	Sphincs+ SHAKE 256f Sign 10 C	@B@/slh-dsa/tests/sphincs_tester_256f s c
+463	performance	1000	0	Sphincs+ SHAKE 192s Sign 10 C	@B@/slh-dsa/tests/sphincs_tester_192s s c
+464	performance	1000	0	Sphincs+ SHAKE 192f Sign 10 C	@B@/slh-dsa/tests/sphincs_tester_192f s c
+465	performance	1000	0	Sphincs+ SHAKE 128s Sign 10 C	@B@/slh-dsa/tests/sphincs_tester_128s s c
+466	performance	1000	0	Sphincs+ SHAKE 128f Sign 10 C	@B@/slh-dsa/tests/sphincs_tester_128f s c
+467	performance	1000	0	Sphincs+ SHAKE 256s Verify 1000 C	@B@/slh-dsa/tests/sphincs_tester_256s v c
+468	performance	1000	0	Sphincs+ SHAKE 256f Verify 1000 C	@B@/slh-dsa/tests/sphincs_tester_256f v c
+469	performance	1000	0	Sphincs+ SHAKE 192s Verify 1000 C	@B@/slh-dsa/tests/sphincs_tester_192s v c
+470	performance	1000	0	Sphincs+ SHAKE 192f Verify 1000 C	@B@/slh-dsa/tests/sphincs_tester_192f v c
+471	performance	1000	0	Sphincs+ SHAKE 128s Verify 1000 C	@B@/slh-dsa/tests/sphincs_tester_128s v c
+472	performance	1000	0	Sphincs+ SHAKE 128f Verify 1000 C	@B@/slh-dsa/tests/sphincs_tester_128f v c
+473	regression	600	0	Sphincs+ SHAKE Official	@B@/slh-dsa/tests/sphincs_official_tester
+474	regression	600	0	Sphincs+ SHAKE IUF	@B@/slh-dsa/tests/sphincs_official_tester
+475	regression	600	0	Sphincs+ SHAKE FIPS keygen	@B@/slh-dsa/tests/sphincs_keygen_fips_tester
+476	regression	30	0	Symmetric ChaCha20 block	@B@/sym/tests/chacha20_block_tester
+477	regression	30	0	Symmetric ChaCha20 stream Common	@B@/sym/tests/chacha20_stream_tester
+478	performance	600	0	Symmetric ChaCha20 large Common	@B@/sym/tests/chacha20_stream_large_tester
+479	performance	600	0	Symmetric ChaCha20 large C	@B@/sym/tests/chacha20_stream_large_tester c
+480	regression	30	0	Symmetric AES block encryption	@B@/sym/tests/aes_enc_tester
+481	regression	30	0	Symmetric AES block decryption	@B@/sym/tests/aes_dec_tester
+482	regression	30	0	Symmetric AES refused without a key	@B@/sym/tests/aes_nokey_tester
+483	regression	30	0	Symmetric AES CBC encryption	@B@/sym/tests/aes_cbc_enc_tester
+484	regression	30	0	Symmetric AES CBC decryption	@B@/sym/tests/aes_cbc_dec_tester
+485	regression	30	0	Symmetric AES CBC encryption using S-Box	@B@/sym/tests/aes_cbc_enc_tester ct
+486	regression	30	0	Symmetric AES CBC decryption using S-Box	@B@/sym/tests/aes_cbc_dec_tester ct
+487	performance	2000	0	AES CBC C large	@B@/sym/tests/aes_cbc_c_large_tester
+488	performance	2000	0	AES CBC Accel large	@B@/sym/tests/aes_cbc_large_tester
+489	regression	30	0	Symmetric AES CTR en/decryption	@B@/sym/tests/aes_ctr_tester
+490	regression	30	0	Symmetric AES CTR en/decryption using S-Box	@B@/sym/tests/aes_ctr_tester ct
+491	regression	30	0	Symmetric AES KW en/decryption	@B@/sym/tests/aes_kw_tester
+492	regression	30	0	Symmetric AES KW en/decryption using S-Box	@B@/sym/tests/aes_kw_tester ct
+493	regression	30	0	Symmetric AES XTS en/decryption	@B@/sym/tests/aes_xts_tester
+494	regression	30	0	Symmetric AES XTS en/decryption using S-Box	@B@/sym/tests/aes_xts_tester ct
+495	performance	2000	0	AES XTS Accel large	@B@/sym/tests/aes_xts_large_tester
+496	performance	2000	0	AES XTS C large	@B@/sym/tests/aes_xts_large_tester c
+497	regression	30	0	X.509 gmtime	@B@/asn1/tests/gmtime_tester
+498	regression	30	0	X.509 ML-DSA87 Root CA	@B@/asn1/tests/asn1_tester -x -f @S@/asn1/tests/testcerts/ml-dsa87_cacert.der --check-ca --check-selfsigned --issuer-cn 'leancrypto test CA' --subject-cn 'leancrypto test CA' --valid-from 1729527728 --valid-to 2044210606 --skid 0a0b0c0d0e0f --akid 0a0b0c0d0e0f --check-time
+499	regression	30	0	X.509 ML-DSA65 Int 1 CA	@B@/asn1/tests/asn1_tester -x -f @S@/asn1/tests/testcerts/ml-dsa65_int1.der --check-ca --issuer-cn 'leancrypto test CA' --subject-cn 'leancrypto test int1' --valid-from 1729527728 --valid-to 2044210606 --skid 0b0c0d0e0f0001 --akid 0a0b0c0d0e0f --check-time
+500	regression	30	0	X.509 ML-DSA44 Int 2 CA	@B@/asn1/tests/asn1_tester -x -f @S@/asn1/tests/testcerts/ml-dsa44_int2.der --check-ca --issuer-cn 'leancrypto test int1' --subject-cn 'leancrypto test int2' --valid-from 1729527728 --valid-to 2044210606 --skid 0c0d0e0f000102 --akid 0b0c0d0e0f0001 --check-time
+501	regression	30	0	X.509 ML-DSA87 Leaf	@B@/asn1/tests/asn1_tester -x -f @S@/asn1/tests/testcerts/ml-dsa87_leaf.der --check-noca --issuer-cn 'leancrypto test int2' --subject-cn localhost --valid-from 1729527728 --valid-to 2044210606 --skid 0d0e0f00010203 --akid 0c0d0e0f000102 --check-time
+502	regression	30	0	X.509 ML-DSA44-ED25519 Int 2 CA	@B@/asn1/tests/asn1_tester -x -f @S@/asn1/tests/testcerts/ml-dsa44-ed25519_int2.der --check-ca --issuer-cn 'leancrypto test int1' --subject-cn 'leancrypto test int2' --valid-from 1729527728 --valid-to 2044210606 --skid 0c0d0e0f000102 --akid 0b0c0d0e0f0001 --check-time
+503	regression	30	0	X.509 ED25519 Int 2 CA	@B@/asn1/tests/asn1_tester -x -f @S@/asn1/tests/testcerts/ed25519_int2.der --check-ca --issuer-cn 'leancrypto test int1' --subject-cn 'leancrypto test int2' --valid-from 1729527728 --valid-to 2044210606 --skid 0c0d0e0f000102 --akid 0b0c0d0e0f0001 --check-time
+504	regression	30	0	X.509 SLH-DSA-SHAKE-128S Leaf	@B@/asn1/tests/asn1_tester -x -f @S@/asn1/tests/testcerts/slh-dsa-shake-128s_leaf.der --check-noca --issuer-cn 'leancrypto test int2' --subject-cn localhost --valid-from 1729527728 --valid-to 2044210606 --skid 0d0e0f00010203 --akid 0c0d0e0f000102 --check-time
+505	regression	30	0	X.509 self-signed	@B@/asn1/tests/x509_gen_tester --eku 50 --ca --keyusage 64 --skid 0102030405 --valid-from 1729527728 --valid-to 1761063728 --subject-cn leancrypto --issuer-cn leancrypto --serial 0102030405060708 --check-selfsigned
+506	regression	30	0	X.509 not self-signed	@B@/asn1/tests/x509_gen_tester --eku 50 --ca --keyusage 64 --skid 0102030405 --valid-from 1729527728 --valid-to 1761063728 --subject-cn leancrypto --issuer-cn othercert --serial 0102030405060708 --check-noselfsigned
+507	regression	30	0	X.509 Generator 1	@B@/asn1/tests/asn1_enc_tester --eku 50 --ca --san-dns leancrypto --san-ip 1.1.1.1 --keyusage 64 --skid 0102030405 --akid 08090a0b --valid-from 1729527728 --valid-to 1761063728 --subject-cn subject --issuer-cn issuer --serial 0102030405060708
+508	regression	30	1	X.509 Generator 2	@B@/asn1/tests/asn1_enc_tester --eku 50 --ca --san-dns leancrypto --san-ip 1.1.1.1 --keyusage 64 --skid 0102030405 --akid 08090a0b --valid-from 1729527728 --valid-to 1761063728 --subject-cn subject --issuer-cn issuer
+509	regression	30	1	X.509 Generator 3	@B@/asn1/tests/asn1_enc_tester --eku 50 --ca --san-dns leancrypto --san-ip 1.1.1.1 --keyusage 64 --skid 0102030405 --akid 08090a0b --valid-from 1729527728 --valid-to 1761063728 --subject-cn subject --serial 0102030405060708
+510	regression	30	1	X.509 Generator 4	@B@/asn1/tests/asn1_enc_tester --eku 50 --ca --san-dns leancrypto --san-ip 1.1.1.1 --keyusage 64 --skid 0102030405 --akid 08090a0b --valid-from 1729527728 --valid-to 1761063728 --issuer-cn issuer --serial 0102030405060708
+511	regression	30	0	X.509 Generator 5	@B@/asn1/tests/asn1_enc_tester --eku 50 --ca --san-dns leancrypto --san-ip 1.1.1.1 --keyusage 64 --skid 0102030405 --akid 08090a0b --subject-cn subject --issuer-cn issuer --serial 0102030405060708
+512	regression	30	0	X.509 Generator 6	@B@/asn1/tests/asn1_enc_tester --ca --san-dns leancrypto --san-ip 1.1.1.1 --keyusage 64 --skid 0102030405 --akid 08090a0b --valid-from 1729527728 --valid-to 1761063728 --subject-cn subject --issuer-cn issuer --serial 0102030405060708
+513	regression	30	0	X.509 Generator 7	@B@/asn1/tests/asn1_enc_tester --san-dns leancrypto --san-ip 1.1.1.1 --keyusage 64 --skid 0102030405 --akid 08090a0b --valid-from 1729527728 --valid-to 1761063728 --subject-cn subject --issuer-cn issuer --serial 0102030405060708
+514	regression	30	0	X.509 Generator 8	@B@/asn1/tests/asn1_enc_tester --san-ip 1.1.1.1 --keyusage 64 --skid 0102030405 --akid 08090a0b --valid-from 1729527728 --valid-to 1761063728 --subject-cn subject --issuer-cn issuer --serial 0102030405060708
+515	regression	30	0	X.509 Generator 9	@B@/asn1/tests/asn1_enc_tester --keyusage 64 --skid 0102030405 --akid 08090a0b --valid-from 1729527728 --valid-to 1761063728 --subject-cn subject --issuer-cn issuer --serial 0102030405060708
+516	regression	30	0	X.509 Generator 10	@B@/asn1/tests/asn1_enc_tester --skid 0102030405 --akid 08090a0b --valid-from 1729527728 --valid-to 1761063728 --subject-cn subject --issuer-cn issuer --serial 0102030405060708
+517	regression	30	0	X.509 Generator 11	@B@/asn1/tests/asn1_enc_tester --akid 08090a0b --valid-from 1729527728 --valid-to 1761063728 --subject-cn subject --issuer-cn issuer --serial 0102030405060708
+518	regression	30	0	X.509 Generator 12	@B@/asn1/tests/asn1_enc_tester --valid-from 1729527728 --valid-to 1761063728 --subject-cn subject --issuer-cn issuer --serial 0102030405060708
+519	regression	30	0	X.509 Generator 13	@B@/asn1/tests/asn1_enc_tester --eku 50 --ca --san-dns leancrypto --san-ip 1.1.1.1 --keyusage 64 --skid 0102030405 --akid 08090a0b --valid-from 1729527728 --valid-to 2524608000 --subject-cn subject --issuer-cn issuer --serial 0102030405060708
+520	regression	30	0	X.509 Ext EKU 1	@B@/asn1/tests/asn1_extensions_enc_tester --eku 24
+521	regression	30	0	X.509 Ext EKU 2	@B@/asn1/tests/asn1_extensions_enc_tester --eku 56
+522	regression	30	0	X.509 Ext EKU 3	@B@/asn1/tests/asn1_extensions_enc_tester --eku 120
+523	regression	30	0	X.509 Ext EKU 4	@B@/asn1/tests/asn1_extensions_enc_tester --eku 248
+524	regression	30	0	X.509 Ext EKU 5	@B@/asn1/tests/asn1_extensions_enc_tester --eku 504
+525	regression	30	0	X.509 Ext EKU 6	@B@/asn1/tests/asn1_extensions_enc_tester --eku 1016
+526	regression	30	0	X.509 Ext EKU 7	@B@/asn1/tests/asn1_extensions_enc_tester --eku 1008
+527	regression	30	0	X.509 Ext EKU 8	@B@/asn1/tests/asn1_extensions_enc_tester --eku 992
+528	regression	30	0	X.509 Ext EKU 9	@B@/asn1/tests/asn1_extensions_enc_tester --eku 960
+529	regression	30	0	X.509 Ext EKU 10	@B@/asn1/tests/asn1_extensions_enc_tester --eku 896
+530	regression	30	0	X.509 Ext EKU 11	@B@/asn1/tests/asn1_extensions_enc_tester --eku 768
+531	regression	30	0	X.509 Ext EKU CA	@B@/asn1/tests/asn1_extensions_enc_tester --eku 50 --ca
+532	regression	30	0	X.509 Ext EKU CA SANEmail	@B@/asn1/tests/asn1_extensions_enc_tester --eku 50 --ca --san-email smueller@a.b
+533	regression	30	0	X.509 Ext EKU CA SANDNS	@B@/asn1/tests/asn1_extensions_enc_tester --eku 50 --ca --san-dns smueller
+534	regression	30	0	X.509 Ext EKU CA SAN[DNS|IP]	@B@/asn1/tests/asn1_extensions_enc_tester --eku 50 --ca --san-dns smueller --san-ip 1.1.1.1
+535	regression	30	0	X.509 Ext EKU CA SAN[DNS|IP] KU	@B@/asn1/tests/asn1_extensions_enc_tester --eku 50 --ca --san-dns smueller --san-ip 1.1.1.1 --keyusage 96
+536	regression	30	0	X.509 Ext EKU CA SAN[DNS|IP] KU SKID	@B@/asn1/tests/asn1_extensions_enc_tester --eku 50 --ca --san-dns smueller --san-ip 1.1.1.1 --keyusage 96 --skid 0102030405
+537	regression	30	0	X.509 Ext EKU CA SAN[DNS|IP] KU SKID AKID	@B@/asn1/tests/asn1_extensions_enc_tester --eku 50 --ca --san-dns smueller --san-ip 1.1.1.1 --keyusage 96 --skid 0102030405 --akid 08090a0b
+538	regression	30	0	X.509 Ext EKU SAN[DNS|IP] KU SKID AKID	@B@/asn1/tests/asn1_extensions_enc_tester --eku 96 --san-dns smueller --san-ip 1.1.1.1 --keyusage 96 --skid 0102030405 --akid 08090a0b
+539	regression	30	0	X.509 Ext SAN[DNS|IP] KU SKID AKID	@B@/asn1/tests/asn1_extensions_enc_tester --san-dns smueller --san-ip 1.1.1.1 --keyusage 96 --skid 0102030405 --akid 08090a0b
+540	regression	30	0	X.509 Ext SANIP KU SKID AKID	@B@/asn1/tests/asn1_extensions_enc_tester --san-ip 1.1.1.1 --keyusage 96 --skid 0102030405 --akid 08090a0b
+541	regression	30	0	X.509 Ext KU SKID AKID	@B@/asn1/tests/asn1_extensions_enc_tester --keyusage 96 --skid 0102030405 --akid 08090a0b
+542	regression	30	0	X.509 Ext SKID AKID	@B@/asn1/tests/asn1_extensions_enc_tester --skid 0102030405 --akid 08090a0b
+543	regression	30	0	X.509 Ext AKID	@B@/asn1/tests/asn1_extensions_enc_tester --akid 08090a0b
+544	regression	30	0	X.509 EKU 8	@B@/asn1/tests/asn1_eku_enc_tester --eku 8
+545	regression	30	0	X.509 EKU 16	@B@/asn1/tests/asn1_eku_enc_tester --eku 16
+546	regression	30	0	X.509 EKU 32	@B@/asn1/tests/asn1_eku_enc_tester --eku 32
+547	regression	30	0	X.509 EKU 64	@B@/asn1/tests/asn1_eku_enc_tester --eku 64
+548	regression	30	0	X.509 EKU 128	@B@/asn1/tests/asn1_eku_enc_tester --eku 128
+549	regression	30	0	X.509 EKU 256	@B@/asn1/tests/asn1_eku_enc_tester --eku 256
+550	regression	30	0	X.509 EKU 512	@B@/asn1/tests/asn1_eku_enc_tester --eku 512
+551	regression	30	0	X.509 ML-DSA87 Leaf Signature	@B@/asn1/tests/x509_siggen_sigver_tester --sk-file @S@/asn1/tests/testcerts/ml-dsa87_leaf.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa87_leaf.der
+552	regression	30	0	X.509 SLH-DSA-SHAKE-128f Signature	@B@/asn1/tests/x509_siggen_sigver_tester --sk-file @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.privkey --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-128f_leaf.der
+553	regression	1000	0	X.509 SLH-DSA-SHAKE-256s Encode/Decode	@B@/asn1/tests/x509_decode_encode_tester --sk-file @S@/asn1/tests/testcerts/slh-dsa-shake-256s_cacert.privkey --x509-cert @S@/asn1/tests/testcerts/slh-dsa-shake-256s_cacert.der
+554	regression	30	0	X.509 Composite-ML-DSA44 Signature	@B@/asn1/tests/x509_siggen_sigver_tester --sk-file @S@/asn1/tests/testcerts/ml-dsa44-ed25519_int2.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa44-ed25519_int2.der
+555	regression	30	0	X.509 ED25519 Signature	@B@/asn1/tests/x509_siggen_sigver_tester --sk-file @S@/asn1/tests/testcerts/ed25519_int2.privkey --x509-cert @S@/asn1/tests/testcerts/ed25519_int2.der
+556	regression	30	0	X.509 Composite-ML-DSA87 Signature	@B@/asn1/tests/x509_siggen_sigver_tester --sk-file @S@/asn1/tests/testcerts/ml-dsa87-ed448_cacert.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa87-ed448_cacert.der
+557	regression	30	0	X.509 ED448 Signature	@B@/asn1/tests/x509_siggen_sigver_tester --sk-file @S@/asn1/tests/testcerts/ed448_cacert.privkey --x509-cert @S@/asn1/tests/testcerts/ed448_cacert.der
+558	regression	30	0	X.509 Composite-ML-DSA87 Encap/Decap	@B@/asn1/tests/x509_decode_encode_tester --sk-file @S@/asn1/tests/testcerts/ml-dsa87-ed448_cacert.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa87-ed448_cacert.der
+559	regression	30	0	X.509 Composite Domain Separation	@B@/asn1/tests/composite_sig_domsep
+560	regression	30	0	X.509 Composite Signature	@B@/asn1/tests/composite_sig_tester
+561	regression	30	0	PKCS7 Trust Validation - 1 CA Cert	@B@/asn1/tests/pkcs7_trust_tester -f @S@/asn1/tests/testcerts/ml-dsa87_cacert.der
+562	regression	30	0	PKCS7 Trust Validation - 2 CA Certs	@B@/asn1/tests/pkcs7_trust_tester -f @S@/asn1/tests/testcerts/ml-dsa87_cacert.der -f @S@/asn1/tests/testcerts/ml-dsa65_int1.der
+563	regression	30	0	PKCS7 Trust Validation - 2 CA Certs no root	@B@/asn1/tests/pkcs7_trust_tester -f @S@/asn1/tests/testcerts/ml-dsa65_int1.der -f @S@/asn1/tests/testcerts/ml-dsa87_cacert.der -e 250
+564	regression	30	0	PKCS7 Trust Validation - 2 CA Certs broken chain	@B@/asn1/tests/pkcs7_trust_tester -f @S@/asn1/tests/testcerts/ml-dsa87_cacert.der -f @S@/asn1/tests/testcerts/ml-dsa44_int2.der -e 250
+565	regression	30	0	PKCS7 Trust Validation - 2 CA Certs no chain	@B@/asn1/tests/pkcs7_trust_tester -f @S@/asn1/tests/testcerts/ml-dsa65_int1.der -e 250
+566	regression	30	0	PKCS7 Trust Validation - PKCS#7 with trust chain	@B@/asn1/tests/pkcs7_trust_tester -f @S@/asn1/tests/testcerts/ml-dsa87_cacert.der -p @S@/asn1/tests/testcerts/ml-dsa.p7b -v @S@/asn1/tests/testcerts/ml-dsa87_cacert.der
+567	regression	30	0	PKCS7 Trust Validation - PKCS#7 without trust chain	@B@/asn1/tests/pkcs7_trust_tester -p @S@/asn1/tests/testcerts/ml-dsa.p7b -v @S@/asn1/tests/testcerts/ml-dsa87_cacert.der -e 249
+568	regression	30	0	PKCS7 Trust Validation - PKCS#7 with pathlen	@B@/asn1/tests/pkcs7_trust_tester -f @S@/asn1/tests/testcerts/ml-dsa87_pathlen2_cacert.der -p @S@/asn1/tests/testcerts/ml-dsa-passing-pathlen_pathlen2.p7b -v @S@/asn1/tests/testcerts/ml-dsa87_pathlen2_cacert.der
+569	regression	30	0	PKCS7 Trust Validation - PKCS#7 with small pathlen and SKID copy	@B@/asn1/tests/pkcs7_trust_tester -f @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der -p @S@/asn1/tests/testcerts/ml-dsa-skid-copy_pathlen1.p7b -v @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der -e 250
+570	regression	30	1	PKCS7 Trust Validation - PKCS#7 with small pathlen 1	@B@/apps/src/lc_pkcs7_generator --print --noout -i @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_leaf.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa44_pathlen1_int2.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa65_pathlen1_int1.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der
+571	regression	30	1	PKCS7 Trust Validation - PKCS#7 with small pathlen 2	@B@/apps/src/lc_pkcs7_generator --print --noout -i @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_leaf.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa44_pathlen1_int2.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa65_pathlen1_int1.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa44_pathlen1_int2.der
+572	regression	30	1	PKCS7 Trust Validation - PKCS#7 with small pathlen 3	@B@/apps/src/lc_pkcs7_generator --print --noout -i @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_leaf.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa44_pathlen1_int2.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa65_pathlen1_int1.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_leaf.privkey --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa65_pathlen1_int1.der
+573	regression	30	1	PKCS7 Trust Validation - PKCS#7 with small pathlen and decoy root CA	@B@/apps/src/lc_pkcs7_generator --print --noout -i @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_leaf.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa44_pathlen1_int2.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa44_pathlen1_decoy_int1.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa65_pathlen1_int1.der
+574	regression	30	0	PKCS7 Trust Validation - PKCS#7 with small pathlen 4	@B@/apps/src/lc_pkcs7_generator --print --noout -i @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --x509-signer @S@/asn1/tests/testcerts/ml-dsa44_pathlen1_int2.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa44_pathlen1_int2.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa65_pathlen1_int1.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der
+575	regression	30	0	PKCS7 Trust Validation - PKCS#7 with small pathlen 5	@B@/apps/src/lc_pkcs7_generator --print --noout -i @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --x509-signer @S@/asn1/tests/testcerts/ml-dsa44_pathlen1_int2.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa44_pathlen1_int2.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa65_pathlen1_int1.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_pathlen1_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa65_pathlen1_int1.der
+576	regression	30	1	PKCS7 Trust Validation - PKCS#7 with small pathlen 6	@B@/apps/src/lc_pkcs7_generator --print --noout -i @S@/asn1/tests/testcerts/ml-dsa87_pathlen0_cacert.der --x509-signer @S@/asn1/tests/testcerts/ml-dsa44_pathlen0_int2.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa44_pathlen0_int2.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa87_pathlen0_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_pathlen0_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa65_pathlen1_int1.der
+577	regression	30	0	PKCS7 Trust Validation - PKCS#7 with small pathlen 7	@B@/apps/src/lc_pkcs7_generator --print --noout -i @S@/asn1/tests/testcerts/ml-dsa87_pathlen0_cacert.der --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_pathlen0_cacert.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_pathlen0_cacert.privkey --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_pathlen0_cacert.der
+578	regression	30	0	PKCS7 Trust Validation - PKCS#7 with small pathlen 8	@B@/apps/src/lc_pkcs7_generator --print --noout -i @S@/asn1/tests/testcerts/ml-dsa87_pathlen2_cacert.der --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_pathlen2_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_pathlen2_leaf.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa44_pathlen2_int2.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa65_pathlen2_int1.der --x509-cert @S@/asn1/tests/testcerts/ml-dsa87_pathlen2_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_pathlen2_cacert.der
+579	regression	30	0	PKCS7 Trust Validation - PKCS#7 with small pathlen 9	@B@/apps/src/lc_pkcs7_generator --print --noout -i @S@/asn1/tests/testcerts/ml-dsa87_pathlen2_cacert.der --x509-signer @S@/asn1/tests/testcerts/ml-dsa87_pathlen2_leaf.der --signer-sk-file @S@/asn1/tests/testcerts/ml-dsa87_pathlen2_leaf.privkey --x509-cert @S@/asn1/tests/testcerts/ml-dsa44_pathlen2_int2.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa87_pathlen2_cacert.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa65_pathlen2_int1.der --trust-anchor @S@/asn1/tests/testcerts/ml-dsa44_pathlen2_int2.der
+580	regression	30	0	PKCS7 Trust Validation - Malicious Cert chain	@B@/asn1/tests/pkcs7_trust_malicious1_tester
+581	regression	30	0	SNTRUP 1277 Accel	@B@/sntrup/tests/sntrup_1277_tester
+582	regression	30	0	SNTRUP 1277 C	@B@/sntrup/tests/sntrup_1277_tester c
+583	regression	30	0	SNTRUP 1013 Accel	@B@/sntrup/tests/sntrup_1013_tester
+584	regression	30	0	SNTRUP 1013 C	@B@/sntrup/tests/sntrup_1013_tester c
+585	regression	30	0	SNTRUP 953 Accel	@B@/sntrup/tests/sntrup_953_tester
+586	regression	30	0	SNTRUP 953 C	@B@/sntrup/tests/sntrup_953_tester c
+587	regression	30	0	SNTRUP 857 Accel	@B@/sntrup/tests/sntrup_857_tester
+588	regression	30	0	SNTRUP 857 C	@B@/sntrup/tests/sntrup_857_tester c
+589	regression	30	0	SNTRUP 761 Accel	@B@/sntrup/tests/sntrup_761_tester
+590	regression	30	0	SNTRUP 761 C	@B@/sntrup/tests/sntrup_761_tester c
+591	performance	2000	0	SNTRUP 1277 KEM 10000 Common	@B@/sntrup/tests/sntrup_tester_perf 1
+592	performance	2000	0	SNTRUP 1277 KEM 10000 C	@B@/sntrup/tests/sntrup_tester_perf 1 c
+593	performance	2000	0	SNTRUP 1013 KEM 10000 Common	@B@/sntrup/tests/sntrup_tester_perf 2
+594	performance	2000	0	SNTRUP 1013 KEM 10000 C	@B@/sntrup/tests/sntrup_tester_perf 2 c
+595	performance	2000	0	SNTRUP 953 KEM 10000 Common	@B@/sntrup/tests/sntrup_tester_perf 3
+596	performance	2000	0	SNTRUP 953 KEM 10000 C	@B@/sntrup/tests/sntrup_tester_perf 3 c
+597	performance	2000	0	SNTRUP 857 KEM 10000 Common	@B@/sntrup/tests/sntrup_tester_perf 4
+598	performance	2000	0	SNTRUP 857 KEM 10000 C	@B@/sntrup/tests/sntrup_tester_perf 4 c
+599	performance	2000	0	SNTRUP 761 KEM 10000 Common	@B@/sntrup/tests/sntrup_tester_perf 5
+600	performance	2000	0	SNTRUP 761 KEM 10000 C	@B@/sntrup/tests/sntrup_tester_perf 5 c
+601	regression	30	0	HMAC final error	@B@/hmac/tests/hmac_final_err_tester
+602	regression	30	0	HMAC XOF rejection	@B@/hmac/tests/hmac_xof_tester
+603	regression	30	0	HMAC SHA2-256	@B@/hmac/tests/hmac_sha2_256_tester
+604	regression	30	0	HMAC SHA2-512	@B@/hmac/tests/hmac_sha2_512_tester
+605	regression	30	0	HMAC SHA3-224	@B@/hmac/tests/hmac_sha3_224_tester
+606	regression	30	0	KMAC 128	@B@/kmac/tests/kmac_128_tester
+607	regression	30	0	KMAC 256	@B@/kmac/tests/kmac_256_tester
+608	regression	30	0	KMAC XOF	@B@/kmac/tests/kmac_xof_tester
+609	regression	30	0	KMAC XOF iterative squeeze	@B@/kmac/tests/kmac_xof_more_tester
+610	regression	30	0	KMAC KDF RNG	@B@/kmac/tests/kmac_kdf_rng

@@ -1,0 +1,9 @@
+prefix=@prefix@
+includedir=@includedir@
+libdir=@libdir@
+
+Name: leancrypto-fips
+Description: PQC-resistant cryptographic library with FIPS-140 compliance
+Version: @VERSION@
+Libs: -L${libdir} -lleancrypto-fips
+Cflags: -I${includedir}

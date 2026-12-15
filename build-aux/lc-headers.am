@@ -1,0 +1,334 @@
+# GENERATED ONCE by build-aux/meson2am.py
+
+# Headers generated from *.h.in templates by lc-confgen.sh
+
+ml-dsa/api/lc_dilithium_87.h: $(top_srcdir)/ml-dsa/api/lc_dilithium_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) ml-dsa/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ -DLC_DILITHIUM_ED25519_SIG -DLC_DILITHIUM_ED448_SIG dilithium_strength=5 dilithium_name=lc_dilithium_87 dilithium_macro=LC_DILITHIUM_87 dilithium_header=87_
+
+ml-dsa/api/lc_dilithium_65.h: $(top_srcdir)/ml-dsa/api/lc_dilithium_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) ml-dsa/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ -DLC_DILITHIUM_ED25519_SIG -DLC_DILITHIUM_ED448_SIG dilithium_strength=3 dilithium_name=lc_dilithium_65 dilithium_macro=LC_DILITHIUM_65 dilithium_header=65_
+
+ml-dsa/api/lc_dilithium_44.h: $(top_srcdir)/ml-dsa/api/lc_dilithium_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) ml-dsa/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ -DLC_DILITHIUM_ED25519_SIG -DLC_DILITHIUM_ED448_SIG dilithium_strength=2 dilithium_name=lc_dilithium_44 dilithium_macro=LC_DILITHIUM_44 dilithium_header=44_
+
+hash/api/lc_hash.h: $(top_srcdir)/hash/api/lc_hash.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) hash/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ hash_common_alignment=64
+
+hash/api/lc_ascon_hash.h: $(top_srcdir)/hash/api/lc_ascon_hash.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) hash/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ -DLC_DEF_ASCON_AVX512
+
+ml-kem/api/lc_kyber_1024.h: $(top_srcdir)/ml-kem/api/lc_kyber_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) ml-kem/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ -DLC_KYBER_IES -DLC_KYBER_X25519_KEM -DLC_KYBER_X448_KEM kyber_strength=4 kyber_name=lc_kyber_1024 kex_name=lc_kex_1024 kyber_header=1024_
+
+ml-kem/api/lc_kyber_768.h: $(top_srcdir)/ml-kem/api/lc_kyber_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) ml-kem/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ -DLC_KYBER_IES -DLC_KYBER_X25519_KEM -DLC_KYBER_X448_KEM kyber_strength=3 kyber_name=lc_kyber_768 kex_name=lc_kex_768 kyber_header=768_
+
+ml-kem/api/lc_kyber_512.h: $(top_srcdir)/ml-kem/api/lc_kyber_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) ml-kem/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ -DLC_KYBER_IES -DLC_KYBER_X25519_KEM -DLC_KYBER_X448_KEM kyber_strength=2 kyber_name=lc_kyber_512 kex_name=lc_kex_512 kyber_header=512_
+
+slh-dsa/api/lc_sphincs_shake_256s.h: $(top_srcdir)/slh-dsa/api/lc_sphincs_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) slh-dsa/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ sphincs_strength=29792 sphincs_hash=lc_shake256 sphincs_name=lc_sphincs_shake_256s sphincs_header=SHAKE_256S_
+
+slh-dsa/api/lc_sphincs_shake_256f.h: $(top_srcdir)/slh-dsa/api/lc_sphincs_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) slh-dsa/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ sphincs_strength=49856 sphincs_hash=lc_shake256 sphincs_name=lc_sphincs_shake_256f sphincs_header=SHAKE_256F_
+
+slh-dsa/api/lc_sphincs_shake_192s.h: $(top_srcdir)/slh-dsa/api/lc_sphincs_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) slh-dsa/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ sphincs_strength=16224 sphincs_hash=lc_shake256 sphincs_name=lc_sphincs_shake_192s sphincs_header=SHAKE_192S_
+
+slh-dsa/api/lc_sphincs_shake_192f.h: $(top_srcdir)/slh-dsa/api/lc_sphincs_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) slh-dsa/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ sphincs_strength=35664 sphincs_hash=lc_shake256 sphincs_name=lc_sphincs_shake_192f sphincs_header=SHAKE_192F_
+
+slh-dsa/api/lc_sphincs_shake_128s.h: $(top_srcdir)/slh-dsa/api/lc_sphincs_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) slh-dsa/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ sphincs_strength=7856 sphincs_hash=lc_shake256 sphincs_name=lc_sphincs_shake_128s sphincs_header=SHAKE_128S_
+
+slh-dsa/api/lc_sphincs_shake_128f.h: $(top_srcdir)/slh-dsa/api/lc_sphincs_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) slh-dsa/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ sphincs_strength=17088 sphincs_hash=lc_shake256 sphincs_name=lc_sphincs_shake_128f sphincs_header=SHAKE_128F_
+
+hqc/api/lc_hqc_256.h: $(top_srcdir)/hqc/api/lc_hqc_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) hqc/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ hqc_strength=256 hqc_name=lc_hqc_256 hqc_header=256_
+
+hqc/api/lc_hqc_192.h: $(top_srcdir)/hqc/api/lc_hqc_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) hqc/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ hqc_strength=192 hqc_name=lc_hqc_192 hqc_header=192_
+
+hqc/api/lc_hqc_128.h: $(top_srcdir)/hqc/api/lc_hqc_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) hqc/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ hqc_strength=128 hqc_name=lc_hqc_128 hqc_header=128_
+
+sntrup/api/lc_sntrup_1277.h: $(top_srcdir)/sntrup/api/lc_sntrup_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) sntrup/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ sntrup_mode=1277 sntrup_name=lc_sntrup_1277 sntrup_header=SNTRUP_1277_
+
+sntrup/api/lc_sntrup_1013.h: $(top_srcdir)/sntrup/api/lc_sntrup_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) sntrup/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ sntrup_mode=1013 sntrup_name=lc_sntrup_1013 sntrup_header=SNTRUP_1013_
+
+sntrup/api/lc_sntrup_953.h: $(top_srcdir)/sntrup/api/lc_sntrup_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) sntrup/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ sntrup_mode=953 sntrup_name=lc_sntrup_953 sntrup_header=SNTRUP_953_
+
+sntrup/api/lc_sntrup_857.h: $(top_srcdir)/sntrup/api/lc_sntrup_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) sntrup/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ sntrup_mode=857 sntrup_name=lc_sntrup_857 sntrup_header=SNTRUP_857_
+
+sntrup/api/lc_sntrup_761.h: $(top_srcdir)/sntrup/api/lc_sntrup_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) sntrup/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ sntrup_mode=761 sntrup_name=lc_sntrup_761 sntrup_header=SNTRUP_761_
+
+bike/api/lc_bike_5.h: $(top_srcdir)/bike/api/lc_bike_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) bike/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ bike_strength=5 bike_name=lc_bike_5 bike_header=5_
+
+bike/api/lc_bike_3.h: $(top_srcdir)/bike/api/lc_bike_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) bike/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ bike_strength=3 bike_name=lc_bike_3 bike_header=3_
+
+bike/api/lc_bike_1.h: $(top_srcdir)/bike/api/lc_bike_size.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) bike/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ bike_strength=1 bike_name=lc_bike_1 bike_header=1_
+
+internal/api/lc_memory_support.h: $(top_srcdir)/internal/api/lc_memory_support.h.in $(top_srcdir)/build-aux/lc-confgen.sh
+	@$(MKDIR_P) internal/api
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/build-aux/lc-confgen.sh $< $@ -DLC_DEF_HOST_X86_64
+
+lc_generated_headers = \
+	ml-dsa/api/lc_dilithium_87.h \
+	ml-dsa/api/lc_dilithium_65.h \
+	ml-dsa/api/lc_dilithium_44.h \
+	hash/api/lc_hash.h \
+	hash/api/lc_ascon_hash.h \
+	ml-kem/api/lc_kyber_1024.h \
+	ml-kem/api/lc_kyber_768.h \
+	ml-kem/api/lc_kyber_512.h \
+	slh-dsa/api/lc_sphincs_shake_256s.h \
+	slh-dsa/api/lc_sphincs_shake_256f.h \
+	slh-dsa/api/lc_sphincs_shake_192s.h \
+	slh-dsa/api/lc_sphincs_shake_192f.h \
+	slh-dsa/api/lc_sphincs_shake_128s.h \
+	slh-dsa/api/lc_sphincs_shake_128f.h \
+	hqc/api/lc_hqc_256.h \
+	hqc/api/lc_hqc_192.h \
+	hqc/api/lc_hqc_128.h \
+	sntrup/api/lc_sntrup_1277.h \
+	sntrup/api/lc_sntrup_1013.h \
+	sntrup/api/lc_sntrup_953.h \
+	sntrup/api/lc_sntrup_857.h \
+	sntrup/api/lc_sntrup_761.h \
+	bike/api/lc_bike_5.h \
+	bike/api/lc_bike_3.h \
+	bike/api/lc_bike_1.h \
+	internal/api/lc_memory_support.h
+
+dist_leancryptoinclude_HEADERS = \
+	aead/api/lc_aead.h \
+	aead/api/lc_cshake_crypt.h \
+	aead/api/lc_hash_crypt.h \
+	aead/api/lc_kmac_crypt.h \
+	aead/api/lc_ascon_aead.h \
+	aead/api/lc_ascon_lightweight.h \
+	aead/api/lc_ascon_keccak.h \
+	aead/api/lc_symhmac.h \
+	aead/api/lc_symkmac.h \
+	aead/api/lc_chacha20_poly1305.h \
+	aead/api/lc_aes_gcm.h \
+	bike/api/lc_bike.h \
+	curve25519/api/lc_x25519.h \
+	curve25519/api/lc_ed25519.h \
+	curve448/api/lc_ed448.h \
+	curve448/api/lc_x448.h \
+	drng/api/lc_chacha20_drng.h \
+	drng/api/lc_kmac256_drng.h \
+	drng/api/lc_cshake256_drng.h \
+	drng/api/lc_xdrbg.h \
+	drng/api/lc_hash_drbg.h \
+	drng/api/lc_hmac_drbg.h \
+	drng/api/lc_hmac_drbg_sha512.h \
+	drng/api/lc_ctr_drbg.h \
+	drng/api/lc_drbg.h \
+	drng/api/lc_rng.h \
+	hash/api/lc_sha256.h \
+	hash/api/lc_sha512.h \
+	hash/api/lc_cshake.h \
+	hash/api/lc_sha3.h \
+	hash/api/lc_poly1305.h \
+	hqc/api/lc_hqc.h \
+	internal/api/ext_headers.h \
+	internal/api/lc_export.h \
+	internal/api/lc_init.h \
+	internal/api/lc_memcmp_secure.h \
+	internal/api/lc_memcpy_secure.h \
+	internal/api/lc_memset_secure.h \
+	internal/api/lc_status.h \
+	internal/api/lc_uuid.h \
+	kdf/api/lc_hkdf.h \
+	kdf/api/lc_kdf_ctr.h \
+	kdf/api/lc_kdf_fb.h \
+	kdf/api/lc_kdf_dpi.h \
+	kdf/api/lc_pbkdf2.h \
+	ml-kem/api/lc_kyber.h \
+	otp/api/lc_hotp.h \
+	otp/api/lc_totp.h \
+	ml-dsa/api/lc_dilithium.h \
+	ml-dsa/api/lc_dilithium_common.h \
+	slh-dsa/api/lc_sphincs.h \
+	sym/api/lc_chacha20.h \
+	sym/api/lc_aes.h \
+	sym/api/lc_sym.h \
+	asn1/api/lc_x509_parser.h \
+	asn1/api/lc_x509_csr_parser.h \
+	asn1/api/lc_x509_generator.h \
+	asn1/api/lc_x509_csr_generator.h \
+	asn1/api/lc_asn1.h \
+	asn1/api/lc_x509_common.h \
+	asn1/api/lc_pkcs7_common.h \
+	asn1/api/lc_pkcs7_parser.h \
+	asn1/api/lc_pkcs7_generator.h \
+	asn1/api/lc_pkcs8_common.h \
+	asn1/api/lc_pkcs8_parser.h \
+	asn1/api/lc_pkcs8_generator.h \
+	asn1/api/lc_pem.h \
+	sntrup/api/lc_sntrup.h \
+	hmac/api/lc_hmac.h \
+	kmac/api/lc_kmac.h
+
+nodist_leancryptoinclude_HEADERS = \
+	internal/api/lc_memory_support.h \
+	hash/api/lc_hash.h \
+	hash/api/lc_ascon_hash.h \
+	bike/api/lc_bike_5.h \
+	bike/api/lc_bike_3.h \
+	bike/api/lc_bike_1.h \
+	hqc/api/lc_hqc_256.h \
+	hqc/api/lc_hqc_192.h \
+	hqc/api/lc_hqc_128.h \
+	ml-kem/api/lc_kyber_1024.h \
+	ml-kem/api/lc_kyber_768.h \
+	ml-kem/api/lc_kyber_512.h \
+	ml-dsa/api/lc_dilithium_87.h \
+	ml-dsa/api/lc_dilithium_65.h \
+	ml-dsa/api/lc_dilithium_44.h \
+	slh-dsa/api/lc_sphincs_shake_256s.h \
+	slh-dsa/api/lc_sphincs_shake_256f.h \
+	slh-dsa/api/lc_sphincs_shake_192s.h \
+	slh-dsa/api/lc_sphincs_shake_192f.h \
+	slh-dsa/api/lc_sphincs_shake_128s.h \
+	slh-dsa/api/lc_sphincs_shake_128f.h \
+	sntrup/api/lc_sntrup_1277.h \
+	sntrup/api/lc_sntrup_1013.h \
+	sntrup/api/lc_sntrup_953.h \
+	sntrup/api/lc_sntrup_857.h \
+	sntrup/api/lc_sntrup_761.h
+
+# Order matters: it defines the include order in leancrypto.h
+lc_header_order = \
+	internal/api/lc_memory_support.h \
+	hash/api/lc_hash.h \
+	hash/api/lc_ascon_hash.h \
+	aead/api/lc_aead.h \
+	aead/api/lc_cshake_crypt.h \
+	aead/api/lc_hash_crypt.h \
+	aead/api/lc_kmac_crypt.h \
+	aead/api/lc_ascon_aead.h \
+	aead/api/lc_ascon_lightweight.h \
+	aead/api/lc_ascon_keccak.h \
+	aead/api/lc_symhmac.h \
+	aead/api/lc_symkmac.h \
+	aead/api/lc_chacha20_poly1305.h \
+	aead/api/lc_aes_gcm.h \
+	bike/api/lc_bike_5.h \
+	bike/api/lc_bike_3.h \
+	bike/api/lc_bike_1.h \
+	bike/api/lc_bike.h \
+	curve25519/api/lc_x25519.h \
+	curve25519/api/lc_ed25519.h \
+	curve448/api/lc_ed448.h \
+	curve448/api/lc_x448.h \
+	drng/api/lc_chacha20_drng.h \
+	drng/api/lc_kmac256_drng.h \
+	drng/api/lc_cshake256_drng.h \
+	drng/api/lc_xdrbg.h \
+	drng/api/lc_hash_drbg.h \
+	drng/api/lc_hmac_drbg.h \
+	drng/api/lc_hmac_drbg_sha512.h \
+	drng/api/lc_ctr_drbg.h \
+	drng/api/lc_drbg.h \
+	drng/api/lc_rng.h \
+	hash/api/lc_sha256.h \
+	hash/api/lc_sha512.h \
+	hash/api/lc_cshake.h \
+	hash/api/lc_sha3.h \
+	hash/api/lc_poly1305.h \
+	hqc/api/lc_hqc_256.h \
+	hqc/api/lc_hqc_192.h \
+	hqc/api/lc_hqc_128.h \
+	hqc/api/lc_hqc.h \
+	internal/api/ext_headers.h \
+	internal/api/lc_export.h \
+	internal/api/lc_init.h \
+	internal/api/lc_memcmp_secure.h \
+	internal/api/lc_memcpy_secure.h \
+	internal/api/lc_memset_secure.h \
+	internal/api/lc_status.h \
+	internal/api/lc_uuid.h \
+	kdf/api/lc_hkdf.h \
+	kdf/api/lc_kdf_ctr.h \
+	kdf/api/lc_kdf_fb.h \
+	kdf/api/lc_kdf_dpi.h \
+	kdf/api/lc_pbkdf2.h \
+	ml-kem/api/lc_kyber_1024.h \
+	ml-kem/api/lc_kyber_768.h \
+	ml-kem/api/lc_kyber_512.h \
+	ml-kem/api/lc_kyber.h \
+	otp/api/lc_hotp.h \
+	otp/api/lc_totp.h \
+	ml-dsa/api/lc_dilithium_87.h \
+	ml-dsa/api/lc_dilithium_65.h \
+	ml-dsa/api/lc_dilithium_44.h \
+	ml-dsa/api/lc_dilithium.h \
+	ml-dsa/api/lc_dilithium_common.h \
+	slh-dsa/api/lc_sphincs_shake_256s.h \
+	slh-dsa/api/lc_sphincs_shake_256f.h \
+	slh-dsa/api/lc_sphincs_shake_192s.h \
+	slh-dsa/api/lc_sphincs_shake_192f.h \
+	slh-dsa/api/lc_sphincs_shake_128s.h \
+	slh-dsa/api/lc_sphincs_shake_128f.h \
+	slh-dsa/api/lc_sphincs.h \
+	sym/api/lc_chacha20.h \
+	sym/api/lc_aes.h \
+	sym/api/lc_sym.h \
+	asn1/api/lc_x509_parser.h \
+	asn1/api/lc_x509_csr_parser.h \
+	asn1/api/lc_x509_generator.h \
+	asn1/api/lc_x509_csr_generator.h \
+	asn1/api/lc_asn1.h \
+	asn1/api/lc_x509_common.h \
+	asn1/api/lc_pkcs7_common.h \
+	asn1/api/lc_pkcs7_parser.h \
+	asn1/api/lc_pkcs7_generator.h \
+	asn1/api/lc_pkcs8_common.h \
+	asn1/api/lc_pkcs8_parser.h \
+	asn1/api/lc_pkcs8_generator.h \
+	asn1/api/lc_pem.h \
+	sntrup/api/lc_sntrup_1277.h \
+	sntrup/api/lc_sntrup_1013.h \
+	sntrup/api/lc_sntrup_953.h \
+	sntrup/api/lc_sntrup_857.h \
+	sntrup/api/lc_sntrup_761.h \
+	sntrup/api/lc_sntrup.h \
+	hmac/api/lc_hmac.h \
+	kmac/api/lc_kmac.h

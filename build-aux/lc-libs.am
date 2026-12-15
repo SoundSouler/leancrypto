@@ -1,0 +1,1125 @@
+# GENERATED ONCE by build-aux/meson2am.py from the meson build;
+# to be maintained by hand (lol, lmao even).
+
+noinst_LTLIBRARIES += libleancrypto_raw.la
+
+noinst_LTLIBRARIES += libleancrypto_aes_gcm_x86_64_lib.la
+libleancrypto_aes_gcm_x86_64_lib_la_SOURCES = aead/src/asm/X86_64/gfmul_x86_64.S \
+	aead/src/asm/X86_64/gfmul_x86_64_if.c
+libleancrypto_aes_gcm_x86_64_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/aead/src -I$(top_srcdir)/aead/src
+libleancrypto_aes_gcm_x86_64_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+libleancrypto_aes_gcm_x86_64_lib_la_CCASFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_bike_5_avx2_lib.la
+libleancrypto_bike_5_avx2_lib_la_SOURCES = bike/src/bike_decode_avx2.c \
+	bike/src/bike_gf2x_mul_avx2.c \
+	bike/src/bike_gf2x_ksqr_avx2.c \
+	bike/src/bike_sampling_avx2.c
+libleancrypto_bike_5_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64
+libleancrypto_bike_5_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_bike_5_avx512_lib.la
+libleancrypto_bike_5_avx512_lib_la_SOURCES = bike/src/bike_decode_avx512.c \
+	bike/src/bike_gf2x_mul_avx512.c \
+	bike/src/bike_gf2x_ksqr_avx512.c \
+	bike/src/bike_sampling_avx512.c
+libleancrypto_bike_5_avx512_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64
+libleancrypto_bike_5_avx512_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mavx512f -mbmi2 -mpopcnt -mavx512bw -mavx512dq
+
+noinst_LTLIBRARIES += libleancrypto_bike_5_pclmul_lib.la
+libleancrypto_bike_5_pclmul_lib_la_SOURCES = bike/src/bike_gf2x_mul_base_pclmul.c
+libleancrypto_bike_5_pclmul_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64
+libleancrypto_bike_5_pclmul_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mpclmul
+
+noinst_LTLIBRARIES += libleancrypto_bike_5_vpclmul_lib.la
+libleancrypto_bike_5_vpclmul_lib_la_SOURCES = bike/src/bike_gf2x_mul_base_vpclmul.c
+libleancrypto_bike_5_vpclmul_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64
+libleancrypto_bike_5_vpclmul_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mavx512f -mbmi2 -mpopcnt -mvpclmulqdq
+
+noinst_LTLIBRARIES += libleancrypto_bike_5_c_lib.la
+libleancrypto_bike_5_c_lib_la_SOURCES = bike/src/bike_decode.c \
+	bike/src/bike_decode_portable.c \
+	bike/src/bike_gf2x_inv.c \
+	bike/src/bike_gf2x_ksqr_portable.c \
+	bike/src/bike_gf2x_mul.c \
+	bike/src/bike_gf2x_mul_base_portable.c \
+	bike/src/bike_gf2x_mul_portable.c \
+	bike/src/bike_kem.c \
+	bike/src/bike_sampling.c \
+	bike/src/bike_sampling_portable.c
+libleancrypto_bike_5_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64
+libleancrypto_bike_5_c_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone
+
+noinst_LTLIBRARIES += libleancrypto_bike_3_avx2_lib.la
+libleancrypto_bike_3_avx2_lib_la_SOURCES = bike/src/bike_decode_avx2.c \
+	bike/src/bike_gf2x_mul_avx2.c \
+	bike/src/bike_gf2x_ksqr_avx2.c \
+	bike/src/bike_sampling_avx2.c
+libleancrypto_bike_3_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64 -DLC_BIKE_TYPE_3
+libleancrypto_bike_3_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_bike_3_avx512_lib.la
+libleancrypto_bike_3_avx512_lib_la_SOURCES = bike/src/bike_decode_avx512.c \
+	bike/src/bike_gf2x_mul_avx512.c \
+	bike/src/bike_gf2x_ksqr_avx512.c \
+	bike/src/bike_sampling_avx512.c
+libleancrypto_bike_3_avx512_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64 -DLC_BIKE_TYPE_3
+libleancrypto_bike_3_avx512_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mavx512f -mbmi2 -mpopcnt -mavx512bw -mavx512dq
+
+noinst_LTLIBRARIES += libleancrypto_bike_3_pclmul_lib.la
+libleancrypto_bike_3_pclmul_lib_la_SOURCES = bike/src/bike_gf2x_mul_base_pclmul.c
+libleancrypto_bike_3_pclmul_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64 -DLC_BIKE_TYPE_3
+libleancrypto_bike_3_pclmul_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mpclmul
+
+noinst_LTLIBRARIES += libleancrypto_bike_3_vpclmul_lib.la
+libleancrypto_bike_3_vpclmul_lib_la_SOURCES = bike/src/bike_gf2x_mul_base_vpclmul.c
+libleancrypto_bike_3_vpclmul_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64 -DLC_BIKE_TYPE_3
+libleancrypto_bike_3_vpclmul_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mavx512f -mbmi2 -mpopcnt -mvpclmulqdq
+
+noinst_LTLIBRARIES += libleancrypto_bike_3_c_lib.la
+libleancrypto_bike_3_c_lib_la_SOURCES = bike/src/bike_decode.c \
+	bike/src/bike_decode_portable.c \
+	bike/src/bike_gf2x_inv.c \
+	bike/src/bike_gf2x_ksqr_portable.c \
+	bike/src/bike_gf2x_mul.c \
+	bike/src/bike_gf2x_mul_base_portable.c \
+	bike/src/bike_gf2x_mul_portable.c \
+	bike/src/bike_kem.c \
+	bike/src/bike_sampling.c \
+	bike/src/bike_sampling_portable.c
+libleancrypto_bike_3_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64 -DLC_BIKE_TYPE_3
+libleancrypto_bike_3_c_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone
+
+noinst_LTLIBRARIES += libleancrypto_bike_1_avx2_lib.la
+libleancrypto_bike_1_avx2_lib_la_SOURCES = bike/src/bike_decode_avx2.c \
+	bike/src/bike_gf2x_mul_avx2.c \
+	bike/src/bike_gf2x_ksqr_avx2.c \
+	bike/src/bike_sampling_avx2.c
+libleancrypto_bike_1_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64 -DLC_BIKE_TYPE_1
+libleancrypto_bike_1_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_bike_1_avx512_lib.la
+libleancrypto_bike_1_avx512_lib_la_SOURCES = bike/src/bike_decode_avx512.c \
+	bike/src/bike_gf2x_mul_avx512.c \
+	bike/src/bike_gf2x_ksqr_avx512.c \
+	bike/src/bike_sampling_avx512.c
+libleancrypto_bike_1_avx512_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64 -DLC_BIKE_TYPE_1
+libleancrypto_bike_1_avx512_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mavx512f -mbmi2 -mpopcnt -mavx512bw -mavx512dq
+
+noinst_LTLIBRARIES += libleancrypto_bike_1_pclmul_lib.la
+libleancrypto_bike_1_pclmul_lib_la_SOURCES = bike/src/bike_gf2x_mul_base_pclmul.c
+libleancrypto_bike_1_pclmul_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64 -DLC_BIKE_TYPE_1
+libleancrypto_bike_1_pclmul_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mpclmul
+
+noinst_LTLIBRARIES += libleancrypto_bike_1_vpclmul_lib.la
+libleancrypto_bike_1_vpclmul_lib_la_SOURCES = bike/src/bike_gf2x_mul_base_vpclmul.c
+libleancrypto_bike_1_vpclmul_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64 -DLC_BIKE_TYPE_1
+libleancrypto_bike_1_vpclmul_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone -mavx512f -mbmi2 -mpopcnt -mvpclmulqdq
+
+noinst_LTLIBRARIES += libleancrypto_bike_1_c_lib.la
+libleancrypto_bike_1_c_lib_la_SOURCES = bike/src/bike_decode.c \
+	bike/src/bike_decode_portable.c \
+	bike/src/bike_gf2x_inv.c \
+	bike/src/bike_gf2x_ksqr_portable.c \
+	bike/src/bike_gf2x_mul.c \
+	bike/src/bike_gf2x_mul_base_portable.c \
+	bike/src/bike_gf2x_mul_portable.c \
+	bike/src/bike_kem.c \
+	bike/src/bike_sampling.c \
+	bike/src/bike_sampling_portable.c
+libleancrypto_bike_1_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/bike/src -I$(top_srcdir)/bike/src -DX86_64 -DLC_BIKE_TYPE_1
+libleancrypto_bike_1_c_lib_la_CFLAGS = $(LC_CFLAGS) -funroll-loops -mno-red-zone
+
+noinst_LTLIBRARIES += libleancrypto_curve25519_avx_lib.la
+libleancrypto_curve25519_avx_lib_la_SOURCES = curve25519/src/avx/curve25519_avx_asm.S \
+	curve25519/src/avx/fe51_invert.c \
+	curve25519/src/avx/fe_frombytes_avx.c
+libleancrypto_curve25519_avx_lib_la_CPPFLAGS = $(LC_DEFS) $(LC_FORTIFY) -I$(top_builddir)/curve25519/src/avx -I$(top_srcdir)/curve25519/src/avx -I$(top_builddir)/curve25519/src -I$(top_srcdir)/curve25519/src -I$(top_builddir)/internal/api -I$(top_srcdir)/internal/api
+libleancrypto_curve25519_avx_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+libleancrypto_curve25519_avx_lib_la_CCASFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_curve448_avx2_lib.la
+libleancrypto_curve448_avx2_lib_la_SOURCES = curve448/src/avx2/gf_p4482241_inv.c \
+	curve448/src/avx2/curve448_scalarmult_avx2_asm.S \
+	curve448/src/avx2/gf_p4482241_pack.c
+libleancrypto_curve448_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/curve448/src/avx2 -I$(top_srcdir)/curve448/src/avx2 -I$(top_builddir)/curve448/src -I$(top_srcdir)/curve448/src
+libleancrypto_curve448_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+libleancrypto_curve448_avx2_lib_la_CCASFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_keccak_avx2_4x_lib.la
+libleancrypto_keccak_avx2_4x_lib_la_SOURCES = hash/src/shake_4x_avx2.c \
+	hash/src/asm/AVX2_4x/KeccakP-1600-times4-SIMD256.c
+libleancrypto_keccak_avx2_4x_lib_la_CPPFLAGS = $(LC_CPPFLAGS)
+libleancrypto_keccak_avx2_4x_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_ascon_avx512_lib.la
+libleancrypto_ascon_avx512_lib_la_SOURCES = hash/src/ascon_avx512.c
+libleancrypto_ascon_avx512_lib_la_CPPFLAGS = $(LC_CPPFLAGS)
+libleancrypto_ascon_avx512_lib_la_CFLAGS = $(LC_CFLAGS) -mavx512f -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_hqc_256_avx2_lib.la
+libleancrypto_hqc_256_avx2_lib_la_SOURCES = hqc/src/avx2/code_avx2.c \
+	hqc/src/avx2/fft_avx2.c \
+	hqc/src/avx2/gf_avx2.c \
+	hqc/src/avx2/gf2x_avx2.c \
+	hqc/src/avx2/hqc_avx2.c \
+	hqc/src/avx2/hqc_kem_avx2.c \
+	hqc/src/avx2/parsing_avx2.c \
+	hqc/src/avx2/reed_muller_avx2.c \
+	hqc/src/avx2/reed_solomon_avx2.c \
+	hqc/src/avx2/vector_avx2.c
+libleancrypto_hqc_256_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/hqc/src/avx2 -I$(top_srcdir)/hqc/src/avx2
+libleancrypto_hqc_256_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt -mavx -mbmi -mpclmul
+
+noinst_LTLIBRARIES += libleancrypto_hqc_192_avx2_lib.la
+libleancrypto_hqc_192_avx2_lib_la_SOURCES = hqc/src/avx2/code_avx2.c \
+	hqc/src/avx2/fft_avx2.c \
+	hqc/src/avx2/gf_avx2.c \
+	hqc/src/avx2/gf2x_avx2.c \
+	hqc/src/avx2/hqc_avx2.c \
+	hqc/src/avx2/hqc_kem_avx2.c \
+	hqc/src/avx2/parsing_avx2.c \
+	hqc/src/avx2/reed_muller_avx2.c \
+	hqc/src/avx2/reed_solomon_avx2.c \
+	hqc/src/avx2/vector_avx2.c
+libleancrypto_hqc_192_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/hqc/src/avx2 -I$(top_srcdir)/hqc/src/avx2 -DLC_HQC_TYPE_192
+libleancrypto_hqc_192_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt -mavx -mbmi -mpclmul
+
+noinst_LTLIBRARIES += libleancrypto_hqc_128_avx2_lib.la
+libleancrypto_hqc_128_avx2_lib_la_SOURCES = hqc/src/avx2/code_avx2.c \
+	hqc/src/avx2/fft_avx2.c \
+	hqc/src/avx2/gf_avx2.c \
+	hqc/src/avx2/gf2x_avx2.c \
+	hqc/src/avx2/hqc_avx2.c \
+	hqc/src/avx2/hqc_kem_avx2.c \
+	hqc/src/avx2/parsing_avx2.c \
+	hqc/src/avx2/reed_muller_avx2.c \
+	hqc/src/avx2/reed_solomon_avx2.c \
+	hqc/src/avx2/vector_avx2.c
+libleancrypto_hqc_128_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/hqc/src/avx2 -I$(top_srcdir)/hqc/src/avx2 -DLC_HQC_TYPE_128
+libleancrypto_hqc_128_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt -mavx -mbmi -mpclmul
+
+noinst_LTLIBRARIES += libleancrypto_hqc_256_c_lib.la
+libleancrypto_hqc_256_c_lib_la_SOURCES = hqc/src/code.c \
+	hqc/src/fft.c \
+	hqc/src/gf.c \
+	hqc/src/gf2x.c \
+	hqc/src/hqc.c \
+	hqc/src/hqc_kem_c.c \
+	hqc/src/hqc_selftest.c \
+	hqc/src/parsing.c \
+	hqc/src/reed_muller.c \
+	hqc/src/reed_solomon.c \
+	hqc/src/vector.c \
+	hqc/src/avx2/hqc_kem_api_avx2.c
+libleancrypto_hqc_256_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/hqc/src -I$(top_srcdir)/hqc/src
+libleancrypto_hqc_256_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_hqc_192_c_lib.la
+libleancrypto_hqc_192_c_lib_la_SOURCES = hqc/src/code.c \
+	hqc/src/fft.c \
+	hqc/src/gf.c \
+	hqc/src/gf2x.c \
+	hqc/src/hqc.c \
+	hqc/src/hqc_kem_c.c \
+	hqc/src/hqc_selftest.c \
+	hqc/src/parsing.c \
+	hqc/src/reed_muller.c \
+	hqc/src/reed_solomon.c \
+	hqc/src/vector.c \
+	hqc/src/avx2/hqc_kem_api_avx2.c
+libleancrypto_hqc_192_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/hqc/src -I$(top_srcdir)/hqc/src -DLC_HQC_TYPE_192
+libleancrypto_hqc_192_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_hqc_128_c_lib.la
+libleancrypto_hqc_128_c_lib_la_SOURCES = hqc/src/code.c \
+	hqc/src/fft.c \
+	hqc/src/gf.c \
+	hqc/src/gf2x.c \
+	hqc/src/hqc.c \
+	hqc/src/hqc_kem_c.c \
+	hqc/src/hqc_selftest.c \
+	hqc/src/parsing.c \
+	hqc/src/reed_muller.c \
+	hqc/src/reed_solomon.c \
+	hqc/src/vector.c \
+	hqc/src/avx2/hqc_kem_api_avx2.c
+libleancrypto_hqc_128_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/hqc/src -I$(top_srcdir)/hqc/src -DLC_HQC_TYPE_128
+libleancrypto_hqc_128_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_kyber_common_avx2_lib.la
+libleancrypto_kyber_common_avx2_lib_la_SOURCES = ml-kem/src/avx2/kyber_consts_avx2.c \
+	ml-kem/src/avx2/kyber_cbd_avx2.c
+libleancrypto_kyber_common_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/ml-kem/src/avx2 -I$(top_srcdir)/ml-kem/src/avx2
+libleancrypto_kyber_common_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_kyber_1024_avx2_lib.la
+libleancrypto_kyber_1024_avx2_lib_la_SOURCES = ml-kem/src/avx2/kyber_indcpa_avx2.c \
+	ml-kem/src/avx2/kyber_kem_avx2.c \
+	ml-kem/src/avx2/kyber_poly_avx2.c \
+	ml-kem/src/avx2/kyber_rejsample_avx2.c \
+	ml-kem/src/avx2/kyber_basemul_avx2.S \
+	ml-kem/src/avx2/kyber_fq_avx2.S \
+	ml-kem/src/avx2/kyber_invntt_avx2.S \
+	ml-kem/src/avx2/kyber_ntt_avx2.S \
+	ml-kem/src/avx2/kyber_shuffle_avx2.S
+libleancrypto_kyber_1024_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/ml-kem/src/avx2 -I$(top_srcdir)/ml-kem/src/avx2
+libleancrypto_kyber_1024_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+libleancrypto_kyber_1024_avx2_lib_la_CCASFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_kyber_768_avx2_lib.la
+libleancrypto_kyber_768_avx2_lib_la_SOURCES = ml-kem/src/avx2/kyber_indcpa_avx2.c \
+	ml-kem/src/avx2/kyber_kem_avx2.c \
+	ml-kem/src/avx2/kyber_poly_avx2.c \
+	ml-kem/src/avx2/kyber_rejsample_avx2.c \
+	ml-kem/src/avx2/kyber_basemul_avx2.S \
+	ml-kem/src/avx2/kyber_fq_avx2.S \
+	ml-kem/src/avx2/kyber_invntt_avx2.S \
+	ml-kem/src/avx2/kyber_ntt_avx2.S \
+	ml-kem/src/avx2/kyber_shuffle_avx2.S
+libleancrypto_kyber_768_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/ml-kem/src/avx2 -I$(top_srcdir)/ml-kem/src/avx2 -DLC_KYBER_TYPE_768
+libleancrypto_kyber_768_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+libleancrypto_kyber_768_avx2_lib_la_CCASFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_kyber_1024_c_lib.la
+libleancrypto_kyber_1024_c_lib_la_SOURCES = ml-kem/src/kyber_kem.c \
+	ml-kem/src/kyber_kem_c.c \
+	ml-kem/src/kyber_kex.c \
+	ml-kem/src/kyber_indcpa.c \
+	ml-kem/src/kyber_poly.c \
+	ml-kem/src/kyber_polyvec.c \
+	ml-kem/src/kyber_selftest.c \
+	ml-kem/src/kyber_selftest_kdf.c \
+	ml-kem/src/kyber_ies.c \
+	ml-kem/src/kyber_x25519_kem.c \
+	ml-kem/src/kyber_x25519_kex.c \
+	ml-kem/src/kyber_x25519_ies.c \
+	ml-kem/src/kyber_x448_kem.c \
+	ml-kem/src/kyber_x448_kex.c \
+	ml-kem/src/kyber_x448_ies.c \
+	ml-kem/src/avx2/kyber_kem_api_avx2.c
+libleancrypto_kyber_1024_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS)
+libleancrypto_kyber_1024_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_kyber_768_c_lib.la
+libleancrypto_kyber_768_c_lib_la_SOURCES = ml-kem/src/kyber_kem.c \
+	ml-kem/src/kyber_kem_c.c \
+	ml-kem/src/kyber_kex.c \
+	ml-kem/src/kyber_indcpa.c \
+	ml-kem/src/kyber_poly.c \
+	ml-kem/src/kyber_polyvec.c \
+	ml-kem/src/kyber_selftest.c \
+	ml-kem/src/kyber_selftest_kdf.c \
+	ml-kem/src/kyber_ies.c \
+	ml-kem/src/kyber_x25519_kem.c \
+	ml-kem/src/kyber_x25519_kex.c \
+	ml-kem/src/kyber_x25519_ies.c \
+	ml-kem/src/kyber_x448_kem.c \
+	ml-kem/src/kyber_x448_kex.c \
+	ml-kem/src/kyber_x448_ies.c \
+	ml-kem/src/avx2/kyber_kem_api_avx2.c
+libleancrypto_kyber_768_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -DLC_KYBER_TYPE_768
+libleancrypto_kyber_768_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_kyber_512_c_lib.la
+libleancrypto_kyber_512_c_lib_la_SOURCES = ml-kem/src/kyber_kem.c \
+	ml-kem/src/kyber_kem_c.c \
+	ml-kem/src/kyber_kex.c \
+	ml-kem/src/kyber_indcpa.c \
+	ml-kem/src/kyber_poly.c \
+	ml-kem/src/kyber_polyvec.c \
+	ml-kem/src/kyber_selftest.c \
+	ml-kem/src/kyber_selftest_kdf.c \
+	ml-kem/src/kyber_ies.c \
+	ml-kem/src/kyber_x25519_kem.c \
+	ml-kem/src/kyber_x25519_kex.c \
+	ml-kem/src/kyber_x25519_ies.c \
+	ml-kem/src/kyber_x448_kem.c \
+	ml-kem/src/kyber_x448_kex.c \
+	ml-kem/src/kyber_x448_ies.c \
+	ml-kem/src/kyber_kem_api_c.c
+libleancrypto_kyber_512_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -DLC_KYBER_TYPE_512
+libleancrypto_kyber_512_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_dilithium_87_avx2_lib.la
+libleancrypto_dilithium_87_avx2_lib_la_SOURCES = ml-dsa/src/avx2/dilithium_poly_avx2.c \
+	ml-dsa/src/avx2/dilithium_polyvec_avx2.c \
+	ml-dsa/src/avx2/dilithium_rejsample_avx2.c \
+	ml-dsa/src/avx2/dilithium_rounding_avx2.c \
+	ml-dsa/src/avx2/dilithium_signature_keygen_avx2.c \
+	ml-dsa/src/avx2/dilithium_signature_siggen_avx2.c \
+	ml-dsa/src/avx2/dilithium_signature_sigver_avx2.c \
+	ml-dsa/src/avx2/dilithium_invntt_avx2.S \
+	ml-dsa/src/avx2/dilithium_ntt_avx2.S \
+	ml-dsa/src/avx2/dilithium_pointwise_avx2.S \
+	ml-dsa/src/avx2/dilithium_shuffle_avx2.S
+libleancrypto_dilithium_87_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/ml-dsa/src/avx2 -I$(top_srcdir)/ml-dsa/src/avx2 -I$(top_builddir)/ml-dsa/src -I$(top_srcdir)/ml-dsa/src
+libleancrypto_dilithium_87_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+libleancrypto_dilithium_87_avx2_lib_la_CCASFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_dilithium_65_avx2_lib.la
+libleancrypto_dilithium_65_avx2_lib_la_SOURCES = ml-dsa/src/avx2/dilithium_poly_avx2.c \
+	ml-dsa/src/avx2/dilithium_polyvec_avx2.c \
+	ml-dsa/src/avx2/dilithium_rejsample_avx2.c \
+	ml-dsa/src/avx2/dilithium_rounding_avx2.c \
+	ml-dsa/src/avx2/dilithium_signature_keygen_avx2.c \
+	ml-dsa/src/avx2/dilithium_signature_siggen_avx2.c \
+	ml-dsa/src/avx2/dilithium_signature_sigver_avx2.c \
+	ml-dsa/src/avx2/dilithium_invntt_avx2.S \
+	ml-dsa/src/avx2/dilithium_ntt_avx2.S \
+	ml-dsa/src/avx2/dilithium_pointwise_avx2.S \
+	ml-dsa/src/avx2/dilithium_shuffle_avx2.S
+libleancrypto_dilithium_65_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/ml-dsa/src/avx2 -I$(top_srcdir)/ml-dsa/src/avx2 -I$(top_builddir)/ml-dsa/src -I$(top_srcdir)/ml-dsa/src -DLC_DILITHIUM_TYPE_65
+libleancrypto_dilithium_65_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+libleancrypto_dilithium_65_avx2_lib_la_CCASFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_dilithium_87_c_lib.la
+libleancrypto_dilithium_87_c_lib_la_SOURCES = ml-dsa/src/dilithium_poly_type.c \
+	ml-dsa/src/dilithium_rounding_type.c \
+	ml-dsa/src/dilithium_selftest.c \
+	ml-dsa/src/dilithium_signature_helper.c \
+	ml-dsa/src/dilithium_signature_keygen_c.c \
+	ml-dsa/src/dilithium_signature_siggen_c.c \
+	ml-dsa/src/dilithium_signature_sigver_c.c \
+	ml-dsa/src/dilithium_ed25519_signature_common.c \
+	ml-dsa/src/dilithium_ed25519_signature_keygen.c \
+	ml-dsa/src/dilithium_ed25519_signature_siggen.c \
+	ml-dsa/src/dilithium_ed25519_signature_sigver.c \
+	ml-dsa/src/dilithium_ed448_signature_common.c \
+	ml-dsa/src/dilithium_ed448_signature_keygen.c \
+	ml-dsa/src/dilithium_ed448_signature_siggen.c \
+	ml-dsa/src/dilithium_ed448_signature_sigver.c \
+	ml-dsa/src/avx2/dilithium_signature_keygen_api_avx2.c \
+	ml-dsa/src/avx2/dilithium_signature_siggen_api_avx2.c \
+	ml-dsa/src/avx2/dilithium_signature_sigver_api_avx2.c
+libleancrypto_dilithium_87_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/ml-dsa/src -I$(top_srcdir)/ml-dsa/src
+libleancrypto_dilithium_87_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_dilithium_65_c_lib.la
+libleancrypto_dilithium_65_c_lib_la_SOURCES = ml-dsa/src/dilithium_poly_type.c \
+	ml-dsa/src/dilithium_rounding_type.c \
+	ml-dsa/src/dilithium_selftest.c \
+	ml-dsa/src/dilithium_signature_helper.c \
+	ml-dsa/src/dilithium_signature_keygen_c.c \
+	ml-dsa/src/dilithium_signature_siggen_c.c \
+	ml-dsa/src/dilithium_signature_sigver_c.c \
+	ml-dsa/src/dilithium_ed25519_signature_common.c \
+	ml-dsa/src/dilithium_ed25519_signature_keygen.c \
+	ml-dsa/src/dilithium_ed25519_signature_siggen.c \
+	ml-dsa/src/dilithium_ed25519_signature_sigver.c \
+	ml-dsa/src/dilithium_ed448_signature_common.c \
+	ml-dsa/src/dilithium_ed448_signature_keygen.c \
+	ml-dsa/src/dilithium_ed448_signature_siggen.c \
+	ml-dsa/src/dilithium_ed448_signature_sigver.c \
+	ml-dsa/src/avx2/dilithium_signature_keygen_api_avx2.c \
+	ml-dsa/src/avx2/dilithium_signature_siggen_api_avx2.c \
+	ml-dsa/src/avx2/dilithium_signature_sigver_api_avx2.c
+libleancrypto_dilithium_65_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/ml-dsa/src -I$(top_srcdir)/ml-dsa/src -DLC_DILITHIUM_TYPE_65
+libleancrypto_dilithium_65_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_dilithium_44_c_lib.la
+libleancrypto_dilithium_44_c_lib_la_SOURCES = ml-dsa/src/dilithium_poly_type.c \
+	ml-dsa/src/dilithium_rounding_type.c \
+	ml-dsa/src/dilithium_selftest.c \
+	ml-dsa/src/dilithium_signature_helper.c \
+	ml-dsa/src/dilithium_signature_keygen_c.c \
+	ml-dsa/src/dilithium_signature_siggen_c.c \
+	ml-dsa/src/dilithium_signature_sigver_c.c \
+	ml-dsa/src/dilithium_ed25519_signature_common.c \
+	ml-dsa/src/dilithium_ed25519_signature_keygen.c \
+	ml-dsa/src/dilithium_ed25519_signature_siggen.c \
+	ml-dsa/src/dilithium_ed25519_signature_sigver.c \
+	ml-dsa/src/dilithium_ed448_signature_common.c \
+	ml-dsa/src/dilithium_ed448_signature_keygen.c \
+	ml-dsa/src/dilithium_ed448_signature_siggen.c \
+	ml-dsa/src/dilithium_ed448_signature_sigver.c \
+	ml-dsa/src/dilithium_signature_keygen_api_c.c \
+	ml-dsa/src/dilithium_signature_siggen_api_c.c \
+	ml-dsa/src/dilithium_signature_sigver_api_c.c
+libleancrypto_dilithium_44_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/ml-dsa/src -I$(top_srcdir)/ml-dsa/src -DLC_DILITHIUM_TYPE_44
+libleancrypto_dilithium_44_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_256s_avx2_lib.la
+libleancrypto_sphincs_shake_256s_avx2_lib_la_SOURCES = slh-dsa/src/avx2/sphincs_fors_avx2.c \
+	slh-dsa/src/avx2/sphincs_hash_shakex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_merkle_avx2.c \
+	slh-dsa/src/avx2/sphincs_thash_shake_simplex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_utilsx4_avx2.c \
+	slh-dsa/src/avx2/sphincs_wots_avx2.c
+libleancrypto_sphincs_shake_256s_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa
+libleancrypto_sphincs_shake_256s_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_256s_c_lib.la
+libleancrypto_sphincs_shake_256s_c_lib_la_SOURCES = slh-dsa/src/sphincs_fors.c \
+	slh-dsa/src/sphincs_hash_shake.c \
+	slh-dsa/src/sphincs_merkle.c \
+	slh-dsa/src/sphincs_selftest.c \
+	slh-dsa/src/sphincs_signature_helper.c \
+	slh-dsa/src/sphincs_thash_shake_simple.c \
+	slh-dsa/src/sphincs_utils.c \
+	slh-dsa/src/sphincs_utilsx1.c \
+	slh-dsa/src/sphincs_wots.c \
+	slh-dsa/src/sphincs_wotsx1.c \
+	slh-dsa/src/sphincs_keygen.c \
+	slh-dsa/src/sphincs_siggen.c \
+	slh-dsa/src/sphincs_sigver.c
+libleancrypto_sphincs_shake_256s_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa
+libleancrypto_sphincs_shake_256s_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_256f_avx2_lib.la
+libleancrypto_sphincs_shake_256f_avx2_lib_la_SOURCES = slh-dsa/src/avx2/sphincs_fors_avx2.c \
+	slh-dsa/src/avx2/sphincs_hash_shakex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_merkle_avx2.c \
+	slh-dsa/src/avx2/sphincs_thash_shake_simplex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_utilsx4_avx2.c \
+	slh-dsa/src/avx2/sphincs_wots_avx2.c
+libleancrypto_sphincs_shake_256f_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa -DLC_SPHINCS_TYPE_256F
+libleancrypto_sphincs_shake_256f_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_256f_c_lib.la
+libleancrypto_sphincs_shake_256f_c_lib_la_SOURCES = slh-dsa/src/sphincs_fors.c \
+	slh-dsa/src/sphincs_hash_shake.c \
+	slh-dsa/src/sphincs_merkle.c \
+	slh-dsa/src/sphincs_selftest.c \
+	slh-dsa/src/sphincs_signature_helper.c \
+	slh-dsa/src/sphincs_thash_shake_simple.c \
+	slh-dsa/src/sphincs_utils.c \
+	slh-dsa/src/sphincs_utilsx1.c \
+	slh-dsa/src/sphincs_wots.c \
+	slh-dsa/src/sphincs_wotsx1.c \
+	slh-dsa/src/sphincs_keygen.c \
+	slh-dsa/src/sphincs_siggen.c \
+	slh-dsa/src/sphincs_sigver.c
+libleancrypto_sphincs_shake_256f_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa -DLC_SPHINCS_TYPE_256F
+libleancrypto_sphincs_shake_256f_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_192s_avx2_lib.la
+libleancrypto_sphincs_shake_192s_avx2_lib_la_SOURCES = slh-dsa/src/avx2/sphincs_fors_avx2.c \
+	slh-dsa/src/avx2/sphincs_hash_shakex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_merkle_avx2.c \
+	slh-dsa/src/avx2/sphincs_thash_shake_simplex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_utilsx4_avx2.c \
+	slh-dsa/src/avx2/sphincs_wots_avx2.c
+libleancrypto_sphincs_shake_192s_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa -DLC_SPHINCS_TYPE_192S
+libleancrypto_sphincs_shake_192s_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_192s_c_lib.la
+libleancrypto_sphincs_shake_192s_c_lib_la_SOURCES = slh-dsa/src/sphincs_fors.c \
+	slh-dsa/src/sphincs_hash_shake.c \
+	slh-dsa/src/sphincs_merkle.c \
+	slh-dsa/src/sphincs_selftest.c \
+	slh-dsa/src/sphincs_signature_helper.c \
+	slh-dsa/src/sphincs_thash_shake_simple.c \
+	slh-dsa/src/sphincs_utils.c \
+	slh-dsa/src/sphincs_utilsx1.c \
+	slh-dsa/src/sphincs_wots.c \
+	slh-dsa/src/sphincs_wotsx1.c \
+	slh-dsa/src/sphincs_keygen.c \
+	slh-dsa/src/sphincs_siggen.c \
+	slh-dsa/src/sphincs_sigver.c
+libleancrypto_sphincs_shake_192s_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa -DLC_SPHINCS_TYPE_192S
+libleancrypto_sphincs_shake_192s_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_192f_avx2_lib.la
+libleancrypto_sphincs_shake_192f_avx2_lib_la_SOURCES = slh-dsa/src/avx2/sphincs_fors_avx2.c \
+	slh-dsa/src/avx2/sphincs_hash_shakex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_merkle_avx2.c \
+	slh-dsa/src/avx2/sphincs_thash_shake_simplex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_utilsx4_avx2.c \
+	slh-dsa/src/avx2/sphincs_wots_avx2.c
+libleancrypto_sphincs_shake_192f_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa -DLC_SPHINCS_TYPE_192F
+libleancrypto_sphincs_shake_192f_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_192f_c_lib.la
+libleancrypto_sphincs_shake_192f_c_lib_la_SOURCES = slh-dsa/src/sphincs_fors.c \
+	slh-dsa/src/sphincs_hash_shake.c \
+	slh-dsa/src/sphincs_merkle.c \
+	slh-dsa/src/sphincs_selftest.c \
+	slh-dsa/src/sphincs_signature_helper.c \
+	slh-dsa/src/sphincs_thash_shake_simple.c \
+	slh-dsa/src/sphincs_utils.c \
+	slh-dsa/src/sphincs_utilsx1.c \
+	slh-dsa/src/sphincs_wots.c \
+	slh-dsa/src/sphincs_wotsx1.c \
+	slh-dsa/src/sphincs_keygen.c \
+	slh-dsa/src/sphincs_siggen.c \
+	slh-dsa/src/sphincs_sigver.c
+libleancrypto_sphincs_shake_192f_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa -DLC_SPHINCS_TYPE_192F
+libleancrypto_sphincs_shake_192f_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_128s_avx2_lib.la
+libleancrypto_sphincs_shake_128s_avx2_lib_la_SOURCES = slh-dsa/src/avx2/sphincs_fors_avx2.c \
+	slh-dsa/src/avx2/sphincs_hash_shakex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_merkle_avx2.c \
+	slh-dsa/src/avx2/sphincs_thash_shake_simplex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_utilsx4_avx2.c \
+	slh-dsa/src/avx2/sphincs_wots_avx2.c
+libleancrypto_sphincs_shake_128s_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa -DLC_SPHINCS_TYPE_128S
+libleancrypto_sphincs_shake_128s_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_128s_c_lib.la
+libleancrypto_sphincs_shake_128s_c_lib_la_SOURCES = slh-dsa/src/sphincs_fors.c \
+	slh-dsa/src/sphincs_hash_shake.c \
+	slh-dsa/src/sphincs_merkle.c \
+	slh-dsa/src/sphincs_selftest.c \
+	slh-dsa/src/sphincs_signature_helper.c \
+	slh-dsa/src/sphincs_thash_shake_simple.c \
+	slh-dsa/src/sphincs_utils.c \
+	slh-dsa/src/sphincs_utilsx1.c \
+	slh-dsa/src/sphincs_wots.c \
+	slh-dsa/src/sphincs_wotsx1.c \
+	slh-dsa/src/sphincs_keygen.c \
+	slh-dsa/src/sphincs_siggen.c \
+	slh-dsa/src/sphincs_sigver.c
+libleancrypto_sphincs_shake_128s_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa -DLC_SPHINCS_TYPE_128S
+libleancrypto_sphincs_shake_128s_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_128f_avx2_lib.la
+libleancrypto_sphincs_shake_128f_avx2_lib_la_SOURCES = slh-dsa/src/avx2/sphincs_fors_avx2.c \
+	slh-dsa/src/avx2/sphincs_hash_shakex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_merkle_avx2.c \
+	slh-dsa/src/avx2/sphincs_thash_shake_simplex4_avx2.c \
+	slh-dsa/src/avx2/sphincs_utilsx4_avx2.c \
+	slh-dsa/src/avx2/sphincs_wots_avx2.c
+libleancrypto_sphincs_shake_128f_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa -DLC_SPHINCS_TYPE_128F
+libleancrypto_sphincs_shake_128f_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sphincs_shake_128f_c_lib.la
+libleancrypto_sphincs_shake_128f_c_lib_la_SOURCES = slh-dsa/src/sphincs_fors.c \
+	slh-dsa/src/sphincs_hash_shake.c \
+	slh-dsa/src/sphincs_merkle.c \
+	slh-dsa/src/sphincs_selftest.c \
+	slh-dsa/src/sphincs_signature_helper.c \
+	slh-dsa/src/sphincs_thash_shake_simple.c \
+	slh-dsa/src/sphincs_utils.c \
+	slh-dsa/src/sphincs_utilsx1.c \
+	slh-dsa/src/sphincs_wots.c \
+	slh-dsa/src/sphincs_wotsx1.c \
+	slh-dsa/src/sphincs_keygen.c \
+	slh-dsa/src/sphincs_siggen.c \
+	slh-dsa/src/sphincs_sigver.c
+libleancrypto_sphincs_shake_128f_c_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/slh-dsa/src -I$(top_srcdir)/slh-dsa/src -I$(top_builddir)/slh-dsa -I$(top_srcdir)/slh-dsa -DLC_SPHINCS_TYPE_128F
+libleancrypto_sphincs_shake_128f_c_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_chacha20_avx2_lib.la
+libleancrypto_chacha20_avx2_lib_la_SOURCES = sym/src/asm/AVX2/chacha20_impl_avx2.c
+libleancrypto_chacha20_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sym/src -I$(top_srcdir)/sym/src
+libleancrypto_chacha20_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_chacha20_avx512_lib.la
+libleancrypto_chacha20_avx512_lib_la_SOURCES = sym/src/asm/AVX512/chacha20_impl_avx512.c
+libleancrypto_chacha20_avx512_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sym/src -I$(top_srcdir)/sym/src
+libleancrypto_chacha20_avx512_lib_la_CFLAGS = $(LC_CFLAGS) -mavx512f -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sntrup_common_avx2_lib.la
+libleancrypto_sntrup_common_avx2_lib_la_SOURCES = sntrup/src/avx2/ntt.c
+libleancrypto_sntrup_common_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sntrup/src -I$(top_srcdir)/sntrup/src -I$(top_srcdir)/sntrup/src/avx2
+libleancrypto_sntrup_common_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sntrup_1277_lib.la
+libleancrypto_sntrup_1277_lib_la_SOURCES = sntrup/src/core_invsntrup.c \
+	sntrup/src/core_inv3sntrup.c \
+	sntrup/src/core_mult3sntrup.c \
+	sntrup/src/core_multsntrup.c \
+	sntrup/src/core_scale3sntrup.c \
+	sntrup/src/core_weightsntrup.c \
+	sntrup/src/core_wforcesntrup.c \
+	sntrup/src/decode_x3.c \
+	sntrup/src/decode_xint16.c \
+	sntrup/src/decode_xint32.c \
+	sntrup/src/encode_x3.c \
+	sntrup/src/encode_xfreeze.c \
+	sntrup/src/encode_xint16.c \
+	sntrup/src/sntrup_kem.c \
+	sntrup/src/sntrup_selftest.c \
+	sntrup/src/verify.c \
+	sntrup/src/1277/decode_1277x2627.c \
+	sntrup/src/1277/decode_1277x7879.c \
+	sntrup/src/1277/encode_1277x2627.c \
+	sntrup/src/1277/encode_1277x2627round.c \
+	sntrup/src/1277/encode_1277x7879.c
+libleancrypto_sntrup_1277_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sntrup/src -I$(top_srcdir)/sntrup/src -I$(top_builddir)/sntrup/src/1277 -I$(top_srcdir)/sntrup/src/1277
+libleancrypto_sntrup_1277_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_sntrup_1277_avx2_lib.la
+libleancrypto_sntrup_1277_avx2_lib_la_SOURCES = sntrup/src/avx2/core_invsntrup.c \
+	sntrup/src/avx2/core_scale3sntrup.c \
+	sntrup/src/avx2/core_weightsntrup.c \
+	sntrup/src/avx2/core_wforcesntrup.c \
+	sntrup/src/avx2/decode_x3.c \
+	sntrup/src/avx2/encode_x3.c \
+	sntrup/src/avx2/encode_xfreeze.c \
+	sntrup/src/avx2/verify.c \
+	sntrup/src/1277/avx2/core_inv3sntrup_1277.c \
+	sntrup/src/1277/avx2/core_mult3sntrup_1277.c \
+	sntrup/src/1277/avx2/core_multsntrup_1277.c \
+	sntrup/src/1277/avx2/decode_1277x2627.c \
+	sntrup/src/1277/avx2/decode_1277x7879.c \
+	sntrup/src/1277/avx2/encode_1277x2627round.c \
+	sntrup/src/1277/avx2/encode_1277x7879.c
+libleancrypto_sntrup_1277_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sntrup/src -I$(top_srcdir)/sntrup/src -I$(top_builddir)/sntrup/src/1277 -I$(top_srcdir)/sntrup/src/1277 -I$(top_srcdir)/sntrup/src/avx2
+libleancrypto_sntrup_1277_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sntrup_1013_lib.la
+libleancrypto_sntrup_1013_lib_la_SOURCES = sntrup/src/core_invsntrup.c \
+	sntrup/src/core_inv3sntrup.c \
+	sntrup/src/core_mult3sntrup.c \
+	sntrup/src/core_multsntrup.c \
+	sntrup/src/core_scale3sntrup.c \
+	sntrup/src/core_weightsntrup.c \
+	sntrup/src/core_wforcesntrup.c \
+	sntrup/src/decode_x3.c \
+	sntrup/src/decode_xint16.c \
+	sntrup/src/decode_xint32.c \
+	sntrup/src/encode_x3.c \
+	sntrup/src/encode_xfreeze.c \
+	sntrup/src/encode_xint16.c \
+	sntrup/src/sntrup_kem.c \
+	sntrup/src/sntrup_selftest.c \
+	sntrup/src/verify.c \
+	sntrup/src/1013/decode_1013x2393.c \
+	sntrup/src/1013/decode_1013x7177.c \
+	sntrup/src/1013/encode_1013x2393.c \
+	sntrup/src/1013/encode_1013x2393round.c \
+	sntrup/src/1013/encode_1013x7177.c
+libleancrypto_sntrup_1013_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sntrup/src -I$(top_srcdir)/sntrup/src -I$(top_builddir)/sntrup/src/1013 -I$(top_srcdir)/sntrup/src/1013
+libleancrypto_sntrup_1013_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_sntrup_1013_avx2_lib.la
+libleancrypto_sntrup_1013_avx2_lib_la_SOURCES = sntrup/src/avx2/core_invsntrup.c \
+	sntrup/src/avx2/core_scale3sntrup.c \
+	sntrup/src/avx2/core_weightsntrup.c \
+	sntrup/src/avx2/core_wforcesntrup.c \
+	sntrup/src/avx2/decode_x3.c \
+	sntrup/src/avx2/encode_x3.c \
+	sntrup/src/avx2/encode_xfreeze.c \
+	sntrup/src/avx2/verify.c \
+	sntrup/src/1013/avx2/core_inv3sntrup_1013.c \
+	sntrup/src/1013/avx2/core_mult3sntrup_1013.c \
+	sntrup/src/1013/avx2/core_multsntrup_1013.c \
+	sntrup/src/1013/avx2/decode_1013x2393.c \
+	sntrup/src/1013/avx2/decode_1013x7177.c \
+	sntrup/src/1013/avx2/encode_1013x2393round.c \
+	sntrup/src/1013/avx2/encode_1013x7177.c
+libleancrypto_sntrup_1013_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sntrup/src -I$(top_srcdir)/sntrup/src -I$(top_builddir)/sntrup/src/1013 -I$(top_srcdir)/sntrup/src/1013 -I$(top_srcdir)/sntrup/src/avx2
+libleancrypto_sntrup_1013_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sntrup_953_lib.la
+libleancrypto_sntrup_953_lib_la_SOURCES = sntrup/src/core_invsntrup.c \
+	sntrup/src/core_inv3sntrup.c \
+	sntrup/src/core_mult3sntrup.c \
+	sntrup/src/core_multsntrup.c \
+	sntrup/src/core_scale3sntrup.c \
+	sntrup/src/core_weightsntrup.c \
+	sntrup/src/core_wforcesntrup.c \
+	sntrup/src/decode_x3.c \
+	sntrup/src/decode_xint16.c \
+	sntrup/src/decode_xint32.c \
+	sntrup/src/encode_x3.c \
+	sntrup/src/encode_xfreeze.c \
+	sntrup/src/encode_xint16.c \
+	sntrup/src/sntrup_kem.c \
+	sntrup/src/sntrup_selftest.c \
+	sntrup/src/verify.c \
+	sntrup/src/953/decode_953x2115.c \
+	sntrup/src/953/decode_953x6343.c \
+	sntrup/src/953/encode_953x2115.c \
+	sntrup/src/953/encode_953x2115round.c \
+	sntrup/src/953/encode_953x6343.c
+libleancrypto_sntrup_953_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sntrup/src -I$(top_srcdir)/sntrup/src -I$(top_builddir)/sntrup/src/953 -I$(top_srcdir)/sntrup/src/953
+libleancrypto_sntrup_953_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_sntrup_953_avx2_lib.la
+libleancrypto_sntrup_953_avx2_lib_la_SOURCES = sntrup/src/avx2/core_invsntrup.c \
+	sntrup/src/avx2/core_scale3sntrup.c \
+	sntrup/src/avx2/core_weightsntrup.c \
+	sntrup/src/avx2/core_wforcesntrup.c \
+	sntrup/src/avx2/decode_x3.c \
+	sntrup/src/avx2/encode_x3.c \
+	sntrup/src/avx2/encode_xfreeze.c \
+	sntrup/src/avx2/verify.c \
+	sntrup/src/953/avx2/core_inv3sntrup_953.c \
+	sntrup/src/953/avx2/core_mult3sntrup_953.c \
+	sntrup/src/953/avx2/core_multsntrup_953.c \
+	sntrup/src/953/avx2/decode_953x2115.c \
+	sntrup/src/953/avx2/decode_953x6343.c \
+	sntrup/src/953/avx2/encode_953x2115round.c \
+	sntrup/src/953/avx2/encode_953x6343.c
+libleancrypto_sntrup_953_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sntrup/src -I$(top_srcdir)/sntrup/src -I$(top_builddir)/sntrup/src/953 -I$(top_srcdir)/sntrup/src/953 -I$(top_srcdir)/sntrup/src/avx2
+libleancrypto_sntrup_953_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sntrup_857_lib.la
+libleancrypto_sntrup_857_lib_la_SOURCES = sntrup/src/core_invsntrup.c \
+	sntrup/src/core_inv3sntrup.c \
+	sntrup/src/core_mult3sntrup.c \
+	sntrup/src/core_multsntrup.c \
+	sntrup/src/core_scale3sntrup.c \
+	sntrup/src/core_weightsntrup.c \
+	sntrup/src/core_wforcesntrup.c \
+	sntrup/src/decode_x3.c \
+	sntrup/src/decode_xint16.c \
+	sntrup/src/decode_xint32.c \
+	sntrup/src/encode_x3.c \
+	sntrup/src/encode_xfreeze.c \
+	sntrup/src/encode_xint16.c \
+	sntrup/src/sntrup_kem.c \
+	sntrup/src/sntrup_selftest.c \
+	sntrup/src/verify.c \
+	sntrup/src/857/decode_857x1723.c \
+	sntrup/src/857/decode_857x5167.c \
+	sntrup/src/857/encode_857x1723.c \
+	sntrup/src/857/encode_857x1723round.c \
+	sntrup/src/857/encode_857x5167.c
+libleancrypto_sntrup_857_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sntrup/src -I$(top_srcdir)/sntrup/src -I$(top_builddir)/sntrup/src/857 -I$(top_srcdir)/sntrup/src/857
+libleancrypto_sntrup_857_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_sntrup_857_avx2_lib.la
+libleancrypto_sntrup_857_avx2_lib_la_SOURCES = sntrup/src/avx2/core_invsntrup.c \
+	sntrup/src/avx2/core_scale3sntrup.c \
+	sntrup/src/avx2/core_weightsntrup.c \
+	sntrup/src/avx2/core_wforcesntrup.c \
+	sntrup/src/avx2/decode_x3.c \
+	sntrup/src/avx2/encode_x3.c \
+	sntrup/src/avx2/encode_xfreeze.c \
+	sntrup/src/avx2/verify.c \
+	sntrup/src/857/avx2/core_inv3sntrup_857.c \
+	sntrup/src/857/avx2/core_mult3sntrup_857.c \
+	sntrup/src/857/avx2/core_multsntrup_857.c \
+	sntrup/src/857/avx2/decode_857x1723.c \
+	sntrup/src/857/avx2/decode_857x5167.c \
+	sntrup/src/857/avx2/encode_857x1723round.c \
+	sntrup/src/857/avx2/encode_857x5167.c
+libleancrypto_sntrup_857_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sntrup/src -I$(top_srcdir)/sntrup/src -I$(top_builddir)/sntrup/src/857 -I$(top_srcdir)/sntrup/src/857 -I$(top_srcdir)/sntrup/src/avx2
+libleancrypto_sntrup_857_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+noinst_LTLIBRARIES += libleancrypto_sntrup_761_lib.la
+libleancrypto_sntrup_761_lib_la_SOURCES = sntrup/src/core_invsntrup.c \
+	sntrup/src/core_inv3sntrup.c \
+	sntrup/src/core_mult3sntrup.c \
+	sntrup/src/core_multsntrup.c \
+	sntrup/src/core_scale3sntrup.c \
+	sntrup/src/core_weightsntrup.c \
+	sntrup/src/core_wforcesntrup.c \
+	sntrup/src/decode_x3.c \
+	sntrup/src/decode_xint16.c \
+	sntrup/src/decode_xint32.c \
+	sntrup/src/encode_x3.c \
+	sntrup/src/encode_xfreeze.c \
+	sntrup/src/encode_xint16.c \
+	sntrup/src/sntrup_kem.c \
+	sntrup/src/sntrup_selftest.c \
+	sntrup/src/verify.c \
+	sntrup/src/761/decode_761x1531.c \
+	sntrup/src/761/decode_761x4591.c \
+	sntrup/src/761/encode_761x1531.c \
+	sntrup/src/761/encode_761x1531round.c \
+	sntrup/src/761/encode_761x4591.c
+libleancrypto_sntrup_761_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sntrup/src -I$(top_srcdir)/sntrup/src -I$(top_builddir)/sntrup/src/761 -I$(top_srcdir)/sntrup/src/761
+libleancrypto_sntrup_761_lib_la_CFLAGS = $(LC_CFLAGS)
+
+noinst_LTLIBRARIES += libleancrypto_sntrup_761_avx2_lib.la
+libleancrypto_sntrup_761_avx2_lib_la_SOURCES = sntrup/src/avx2/core_invsntrup.c \
+	sntrup/src/avx2/core_scale3sntrup.c \
+	sntrup/src/avx2/core_weightsntrup.c \
+	sntrup/src/avx2/core_wforcesntrup.c \
+	sntrup/src/avx2/decode_x3.c \
+	sntrup/src/avx2/encode_x3.c \
+	sntrup/src/avx2/encode_xfreeze.c \
+	sntrup/src/avx2/verify.c \
+	sntrup/src/761/avx2/core_inv3sntrup_761.c \
+	sntrup/src/761/avx2/core_mult3sntrup_761.c \
+	sntrup/src/761/avx2/core_multsntrup_761.c \
+	sntrup/src/761/avx2/decode_761x1531.c \
+	sntrup/src/761/avx2/decode_761x4591.c \
+	sntrup/src/761/avx2/encode_761x1531round.c \
+	sntrup/src/761/avx2/encode_761x4591.c
+libleancrypto_sntrup_761_avx2_lib_la_CPPFLAGS = $(LC_CPPFLAGS) -I$(top_builddir)/sntrup/src -I$(top_srcdir)/sntrup/src -I$(top_builddir)/sntrup/src/761 -I$(top_srcdir)/sntrup/src/761 -I$(top_srcdir)/sntrup/src/avx2
+libleancrypto_sntrup_761_avx2_lib_la_CFLAGS = $(LC_CFLAGS) -mavx2 -mbmi2 -mpopcnt
+
+libleancrypto_raw_la_LIBADD = \
+	libleancrypto_aes_gcm_x86_64_lib.la \
+	libleancrypto_bike_5_avx2_lib.la \
+	libleancrypto_bike_5_avx512_lib.la \
+	libleancrypto_bike_5_pclmul_lib.la \
+	libleancrypto_bike_5_vpclmul_lib.la \
+	libleancrypto_bike_5_c_lib.la \
+	libleancrypto_bike_3_avx2_lib.la \
+	libleancrypto_bike_3_avx512_lib.la \
+	libleancrypto_bike_3_pclmul_lib.la \
+	libleancrypto_bike_3_vpclmul_lib.la \
+	libleancrypto_bike_3_c_lib.la \
+	libleancrypto_bike_1_avx2_lib.la \
+	libleancrypto_bike_1_avx512_lib.la \
+	libleancrypto_bike_1_pclmul_lib.la \
+	libleancrypto_bike_1_vpclmul_lib.la \
+	libleancrypto_bike_1_c_lib.la \
+	libleancrypto_curve25519_avx_lib.la \
+	libleancrypto_curve448_avx2_lib.la \
+	libleancrypto_keccak_avx2_4x_lib.la \
+	libleancrypto_ascon_avx512_lib.la \
+	libleancrypto_hqc_256_avx2_lib.la \
+	libleancrypto_hqc_192_avx2_lib.la \
+	libleancrypto_hqc_128_avx2_lib.la \
+	libleancrypto_hqc_256_c_lib.la \
+	libleancrypto_hqc_192_c_lib.la \
+	libleancrypto_hqc_128_c_lib.la \
+	libleancrypto_kyber_common_avx2_lib.la \
+	libleancrypto_kyber_1024_avx2_lib.la \
+	libleancrypto_kyber_768_avx2_lib.la \
+	libleancrypto_kyber_1024_c_lib.la \
+	libleancrypto_kyber_768_c_lib.la \
+	libleancrypto_kyber_512_c_lib.la \
+	libleancrypto_dilithium_87_avx2_lib.la \
+	libleancrypto_dilithium_65_avx2_lib.la \
+	libleancrypto_dilithium_87_c_lib.la \
+	libleancrypto_dilithium_65_c_lib.la \
+	libleancrypto_dilithium_44_c_lib.la \
+	libleancrypto_sphincs_shake_256s_avx2_lib.la \
+	libleancrypto_sphincs_shake_256s_c_lib.la \
+	libleancrypto_sphincs_shake_256f_avx2_lib.la \
+	libleancrypto_sphincs_shake_256f_c_lib.la \
+	libleancrypto_sphincs_shake_192s_avx2_lib.la \
+	libleancrypto_sphincs_shake_192s_c_lib.la \
+	libleancrypto_sphincs_shake_192f_avx2_lib.la \
+	libleancrypto_sphincs_shake_192f_c_lib.la \
+	libleancrypto_sphincs_shake_128s_avx2_lib.la \
+	libleancrypto_sphincs_shake_128s_c_lib.la \
+	libleancrypto_sphincs_shake_128f_avx2_lib.la \
+	libleancrypto_sphincs_shake_128f_c_lib.la \
+	libleancrypto_chacha20_avx2_lib.la \
+	libleancrypto_chacha20_avx512_lib.la \
+	libleancrypto_sntrup_common_avx2_lib.la \
+	libleancrypto_sntrup_1277_lib.la \
+	libleancrypto_sntrup_1277_avx2_lib.la \
+	libleancrypto_sntrup_1013_lib.la \
+	libleancrypto_sntrup_1013_avx2_lib.la \
+	libleancrypto_sntrup_953_lib.la \
+	libleancrypto_sntrup_953_avx2_lib.la \
+	libleancrypto_sntrup_857_lib.la \
+	libleancrypto_sntrup_857_avx2_lib.la \
+	libleancrypto_sntrup_761_lib.la \
+	libleancrypto_sntrup_761_avx2_lib.la
+libleancrypto_raw_la_CPPFLAGS = $(LC_CPPFLAGS)
+libleancrypto_raw_la_CFLAGS = $(LC_CFLAGS)
+# assembler files need the same flags (e.g. -Wa,--noexecstack)
+libleancrypto_raw_la_CCASFLAGS = $(LC_CFLAGS)
+libleancrypto_raw_la_SOURCES = aead/src/hash_crypt.c \
+	aead/src/ascon.c \
+	aead/src/ascon_lightweight.c \
+	aead/src/ascon_keccak.c \
+	aead/src/cshake_crypt.c \
+	aead/src/kmac_crypt.c \
+	aead/src/symhmac.c \
+	aead/src/symkmac.c \
+	aead/src/chacha20poly1305.c \
+	aead/src/gcm.c \
+	aead/src/aead_api.c \
+	bike/src/bike_api.c \
+	curve25519/src/x25519.c \
+	curve25519/src/x25519_scalarmult_c.c \
+	curve25519/src/avx/curve25519_avx.c \
+	curve25519/src/ed25519.c \
+	curve25519/src/ed25519_ref10.c \
+	curve448/src/ed448.c \
+	curve448/src/x448_scalarmult_c.c \
+	curve448/src/x448.c \
+	curve448/src/avx2/curve448_scalarmult_avx2.c \
+	curve448/src/curve448.c \
+	curve448/src/curve448_tables.c \
+	curve448/src/f_generic.c \
+	curve448/src/f_impl.c \
+	curve448/src/scalar.c \
+	drng/src/chacha20_drng.c \
+	drng/src/kmac_drng.c \
+	drng/src/cshake_drng.c \
+	drng/src/xdrbg.c \
+	drng/src/xdrbg256.c \
+	drng/src/xdrbg512.c \
+	drng/src/xdrbg128.c \
+	drng/src/hash_drbg.c \
+	drng/src/hmac_drbg.c \
+	drng/src/ctr_drbg.c \
+	drng/src/rng_api.c \
+	drng/src/rng_api_non_fips.c \
+	drng/src/seeded_rng.c \
+	drng/src/seeded_rng_linux.c \
+	hash/src/sha256.c \
+	hash/src/sha256_selector.c \
+	hash/src/sha256_avx2.c \
+	hash/src/sha256_shani.c \
+	hash/src/asm/AVX2/sha2-256-AVX2.S \
+	hash/src/sha256_arm_neon_null.c \
+	hash/src/sha256_arm_ce_null.c \
+	hash/src/sha256_riscv_null.c \
+	hash/src/sha256_riscv_zbb_null.c \
+	hash/src/sha512.c \
+	hash/src/sha512_selector.c \
+	hash/src/sha512_avx2.c \
+	hash/src/sha512_shani.c \
+	hash/src/asm/AVX2/sha2-512-AVX2.S \
+	hash/src/sha512_arm_neon_null.c \
+	hash/src/sha512_arm_ce_null.c \
+	hash/src/sha512_riscv_null.c \
+	hash/src/sha512_riscv_zbb_null.c \
+	hash/src/cshake.c \
+	hash/src/sha3_selector.c \
+	hash/src/sha3_c.c \
+	hash/src/sha3_selftest.c \
+	hash/src/sha3_avx2.c \
+	hash/src/asm/AVX2/KeccakP-1600-AVX2.S \
+	hash/src/sha3_avx512.c \
+	hash/src/asm/AVX512/KeccakP-1600-AVX512.S \
+	hash/src/sha3_arm_neon_null.c \
+	hash/src/sha3_arm_asm_null.c \
+	hash/src/sha3_arm_ce_null.c \
+	hash/src/sha3_riscv_asm_null.c \
+	hash/src/sha3_riscv_asm_zbb_null.c \
+	hash/src/ascon_c.c \
+	hash/src/ascon_hash_common.c \
+	hash/src/ascon_selector.c \
+	hash/src/ascon_selftest.c \
+	hash/src/ascon_arm_neon_null.c \
+	hash/src/poly1305.c \
+	hash/src/hash.c \
+	hash/src/hash_alg_status.c \
+	hqc/src/hqc_api.c \
+	hqc/src/shake_prng.c \
+	internal/src/compare.c \
+	internal/src/fips_mode.c \
+	internal/src/leancrypto_exit.c \
+	internal/src/leancrypto_init.c \
+	internal/src/left_encode.c \
+	internal/src/memcpy_secure_c.c \
+	internal/src/null_buffer.c \
+	internal/src/status_api.c \
+	internal/src/status_algorithms.c \
+	internal/src/uuid.c \
+	internal/src/status.c \
+	internal/src/memory_support_linux.c \
+	internal/src/fips_integrity_check.c \
+	internal/src/signature_domain_separation.c \
+	internal/src/memcmp_secure_c.c \
+	internal/src/cpufeatures_x86.c \
+	kdf/src/hkdf.c \
+	kdf/src/kdf_ctr.c \
+	kdf/src/kdf_fb.c \
+	kdf/src/kdf_dpi.c \
+	kdf/src/pbkdf2.c \
+	ml-kem/src/kyber_api.c \
+	ml-kem/src/kyber_cbd.c \
+	ml-kem/src/kyber_zetas.c \
+	ml-kem/src/kyber_ntt.c \
+	otp/src/hotp.c \
+	otp/src/totp.c \
+	ml-dsa/src/dilithium_common_api.c \
+	ml-dsa/src/dilithium_ntt.c \
+	ml-dsa/src/dilithium_poly.c \
+	ml-dsa/src/dilithium_rounding.c \
+	ml-dsa/src/dilithium_zetas.c \
+	ml-dsa/src/dilithium_keygen_api.c \
+	ml-dsa/src/dilithium_siggen_api.c \
+	ml-dsa/src/dilithium_sigver_api.c \
+	ml-dsa/src/avx2/dilithium_consts_avx2.c \
+	slh-dsa/src/sphincs_common_api.c \
+	slh-dsa/src/sphincs_keygen_api.c \
+	slh-dsa/src/sphincs_siggen_api.c \
+	slh-dsa/src/sphincs_sigver_api.c \
+	sym/src/chacha20.c \
+	sym/src/chacha20_selector.c \
+	sym/src/chacha20_avx2.c \
+	sym/src/chacha20_avx512.c \
+	sym/src/chacha20_neon_null.c \
+	sym/src/chacha20_riscv64_v_zbb_null.c \
+	sym/src/aes_cbc.c \
+	sym/src/mode_cbc.c \
+	sym/src/aes_cbc_aesni.c \
+	sym/src/aes_cbc_armce_v8_null.c \
+	sym/src/aes_cbc_riscv64_null.c \
+	sym/src/aes_ctr.c \
+	sym/src/mode_ctr.c \
+	sym/src/aes_ctr_aesni.c \
+	sym/src/aes_ctr_armce_v8_null.c \
+	sym/src/aes_ctr_riscv64_null.c \
+	sym/src/aes_kw.c \
+	sym/src/mode_kw.c \
+	sym/src/aes_kw_aesni.c \
+	sym/src/aes_kw_armce_v8_null.c \
+	sym/src/aes_kw_riscv64_null.c \
+	sym/src/aes_xts.c \
+	sym/src/mode_xts.c \
+	sym/src/aes_xts_aesni.c \
+	sym/src/aes_xts_armce_v8_null.c \
+	sym/src/aes_xts_riscv64_null.c \
+	sym/src/aes_block.c \
+	sym/src/aes_block_aesni.c \
+	sym/src/aes_block_armce_v8_null.c \
+	sym/src/aes_block_riscv64_null.c \
+	sym/src/asm/AESNI_x86_64/aes_aesni_x86_64.S \
+	sym/src/aes_sbox.c \
+	sym/src/aes_ct.c \
+	sym/src/aes_selector.c \
+	sym/src/sym.c \
+	asn1/src/x509_cert_parser.c \
+	asn1/src/x509_cert_parser_get_data.c \
+	asn1/src/x509_policies.c \
+	asn1/src/x509_public_key.c \
+	asn1/src/x509_csr_asn1.c \
+	asn1/src/x509_csr_parser.c \
+	asn1/src/x509_cert_generator.c \
+	asn1/src/x509_cert_generator_set_data.c \
+	asn1/src/x509_csr_generator.c \
+	asn1/src/asym_key.c \
+	asn1/src/asymmetric_type.c \
+	asn1/src/gmtime.c \
+	asn1/src/oid_registry.c \
+	asn1/src/x509_algorithm_mapper.c \
+	asn1/src/x509_asn1.c \
+	asn1/src/x509_akid_asn1.c \
+	asn1/src/x509_basic_constraints_asn1.c \
+	asn1/src/x509_eku_asn1.c \
+	asn1/src/x509_keyusage_asn1.c \
+	asn1/src/x509_mldsa_privkey_asn1.c \
+	asn1/src/x509_san_asn1.c \
+	asn1/src/x509_skid_asn1.c \
+	asn1/src/asym_key_sphincs.c \
+	asn1/src/asym_key_dilithium.c \
+	asn1/src/asym_key_dilithium_ed25519.c \
+	asn1/src/asym_key_ed25519.c \
+	asn1/src/asym_key_dilithium_ed448.c \
+	asn1/src/asym_key_ed448.c \
+	asn1/src/eddsa_curve_private_key.c \
+	asn1/src/eddsa_curve_private_key_asn1.c \
+	asn1/src/pkcs7_memory.c \
+	asn1/src/pkcs7_parser.c \
+	asn1/src/pkcs7_trust.c \
+	asn1/src/pkcs7_verify.c \
+	asn1/src/pkcs7_asn1.c \
+	asn1/src/pkcs7_aa_asn1.c \
+	asn1/src/pkcs7_generator.c \
+	asn1/src/pkcs7_generator_set_data.c \
+	asn1/src/pkcs8_parser.c \
+	asn1/src/pkcs8_asn1.c \
+	asn1/src/pkcs8_generator.c \
+	asn1/src/asn1_common.c \
+	asn1/src/asn1_decoder.c \
+	asn1/src/base64.c \
+	asn1/src/pem.c \
+	asn1/src/asn1_encoder.c \
+	asn1/src/asn1_encoder_helper.c \
+	asn1/src/asn1_encoder_small.c \
+	sntrup/src/decode_int16.c \
+	sntrup/src/encode_int16.c \
+	sntrup/src/sntrup_kem_api.c \
+	sntrup/src/sort_int32.c \
+	sntrup/src/sort_uint32.c \
+	hmac/src/hmac.c \
+	hmac/src/hmac_sha256_selftest.c \
+	hmac/src/hmac_sha512_selftest_null.c \
+	hmac/src/hmac_sha3_selftest_null.c \
+	kmac/src/kmac.c \
+	drng/src/selftest_rng.c \
+	drng/src/selftest_shake256_rng.c \
+	drng/src/static_rng.c \
+	internal/src/binhexbin_raw.c \
+	internal/src/architecture_posix.c \
+	internal/src/binhexbin.c

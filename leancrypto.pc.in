@@ -1,0 +1,9 @@
+prefix=@prefix@
+includedir=@includedir@
+libdir=@libdir@
+
+Name: leancrypto
+Description: PQC-resistant cryptographic library
+Version: @VERSION@
+Libs: -L${libdir} -lleancrypto
+Cflags: -I${includedir}

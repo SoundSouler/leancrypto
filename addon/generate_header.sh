@@ -156,7 +156,8 @@ header='/*
  */
 '
 
-echo "$header" > $OUTFILE
+# printf, not echo: dash's echo interprets "\n" in "\note" in the text above
+printf '%s\n' "$header" > $OUTFILE
 for i in $@
 do
 	if (echo $i | grep -q "lc_hmac_drbg.h")
